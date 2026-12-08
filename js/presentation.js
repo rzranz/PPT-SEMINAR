@@ -1,336 +1,294 @@
 /**
  * =========================================================================
- * PRESENTATION LOGIC & CONTROLLER
- * Ujian Komprehensif (Pendidikan & Fisika — 29 Topik)
- * Jurusan Pendidikan Fisika — UIN Sunan Gunung Djati Bandung
+ * STUDY READER CONTROLLER — UJIAN KOMPREHENSIF (29 TOPIK)
+ * Fokus: Kenyamanan Baca, Navigasi Cepat, Progress Sidang, & Mode Malam
  * =========================================================================
  */
 
 'use strict';
 
-let mouseIdleTimer = null;
-let timerSeconds = 0;
-let timerInterval = null;
-let timerRunning = true;
+const STORAGE_MASTERY_KEY = 'kompre_mastered_ids_v1';
+const STORAGE_THEME_KEY = 'kompre_dark_mode_v1';
+
+let activeTopicId = 1;
+let activeCategory = 'all';
+let searchQuery = '';
+let masteredIds = new Set();
 
 // =========================================================================
-// 1. REVEAL.JS INITIALIZATION & CORE CONFIG
+// 1. INITIALIZATION
 // =========================================================================
-Reveal.initialize({
-    width: 1280,
-    height: 720,
-    margin: 0.02,
-    minScale: 0.2,
-    maxScale: 2.5,
-    hash: true,
-    history: true,
-    center: false,
-    controls: false,
-    transition: 'slide',
-    backgroundTransition: 'fade',
-    transitionSpeed: 'fast',
-    overview: true,
-    keyboard: true,
-    touch: true,
-    mouseWheel: false
+document.addEventListener('DOMContentLoaded', () => {
+    loadSavedState();
+    parseHashTopic();
+    bindUIEvents();
+    renderSidebar();
+    renderActiveTopic();
 });
 
-Reveal.on('ready', event => {
-    initSlideJumpMenu();
-    updateCustomUI(event.indexh);
-    renderMathFormulas();
-    animateCountersInSlide(event.currentSlide);
-    startTimer();
-});
-
-Reveal.on('slidechanged', event => {
-    updateCustomUI(event.indexh);
-    animateCountersInSlide(event.currentSlide);
-    if (event.indexh === Reveal.getTotalSlides() - 1) {
-        setTimeout(fireConfetti, 400);
-    }
-});
-
-// =========================================================================
-// 2. PER-SLIDE INTERACTIVE TAB SWITCHER & TOPIC JUMP
-// =========================================================================
-function switchSlideTab(btnEl, tabId) {
-    if (!btnEl) return;
-    const section = btnEl.closest('section');
-    if (!section) return;
-
-    section.querySelectorAll('.kompre-tab-btn').forEach(btn => btn.classList.remove('active'));
-    section.querySelectorAll('.kompre-tab-panel').forEach(panel => panel.classList.remove('active'));
-
-    btnEl.classList.add('active');
-    const targetPanel = section.querySelector('#' + tabId);
-    if (targetPanel) {
-        targetPanel.classList.add('active');
+function loadSavedState() {
+    try {
+        const savedMastery = JSON.parse(localStorage.getItem(STORAGE_MASTERY_KEY) || '[]');
+        if (Array.isArray(savedMastery)) {
+            masteredIds = new Set(savedMastery.map(Number));
+        }
+        const isDark = localStorage.getItem(STORAGE_THEME_KEY) === 'true';
+        if (isDark) {
+            document.body.classList.add('dark-mode');
+            updateThemeButton(true);
+        }
+    } catch (e) {
+        console.warn('Could not load saved state:', e);
     }
 }
 
-function jumpToTopic(slideIdx, tabId) {
-    Reveal.slide(slideIdx);
-    if (!tabId) return;
-
-    setTimeout(() => {
-        const slides = document.querySelectorAll('.reveal .slides > section');
-        const targetSlide = slides[slideIdx];
-        if (!targetSlide) return;
-
-        const targetBtn = targetSlide.querySelector(`.kompre-tab-btn[data-tab="${tabId}"]`);
-        if (targetBtn) {
-            switchSlideTab(targetBtn, tabId);
+function parseHashTopic() {
+    const match = window.location.hash.match(/^#topik-(\d+)$/);
+    if (match) {
+        const id = Number(match[1]);
+        if (window.KOMPRE_TOPICS.some(t => t.id === id)) {
+            activeTopicId = id;
         }
-    }, 60);
+    }
 }
 
-// Micro-Interaction: Animated Number Counter on Slide Enter
-function animateCountersInSlide(slideEl) {
-    if (!slideEl) return;
-    const counters = slideEl.querySelectorAll('.count-up');
-    counters.forEach(el => {
-        const target = parseFloat(el.getAttribute('data-target'));
-        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-        const suffix = el.getAttribute('data-suffix') || '';
-        const useComma = el.getAttribute('data-comma') === 'true';
-        if (isNaN(target)) return;
+// =========================================================================
+// 2. EVENT BINDINGS
+// =========================================================================
+function bindUIEvents() {
+    const searchInput = document.getElementById('topicSearchInput');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            renderSidebar();
+        });
+    }
 
-        const duration = 900;
-        const startTime = performance.now();
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCategory = btn.getAttribute('data-filter') || 'all';
+            renderSidebar();
+        });
+    });
 
-        function step(now) {
-            const progress = Math.min((now - startTime) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const currentVal = (target * eased).toFixed(decimals);
-            el.textContent = (useComma ? currentVal.replace('.', ',') : currentVal) + suffix;
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            }
+    const themeBtn = document.getElementById('btnThemeToggle');
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-mode');
+            localStorage.setItem(STORAGE_THEME_KEY, String(isDark));
+            updateThemeButton(isDark);
+        });
+    }
+
+    const mobileMenuBtn = document.getElementById('btnMobileMenu');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+            document.body.classList.toggle('sidebar-open');
+        });
+    }
+    if (backdrop) {
+        backdrop.addEventListener('click', () => {
+            document.body.classList.remove('sidebar-open');
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') {
+            goToAdjacentTopic(1);
+        } else if (e.key === 'ArrowLeft') {
+            goToAdjacentTopic(-1);
         }
-        requestAnimationFrame(step);
+    });
+
+    window.addEventListener('hashchange', () => {
+        parseHashTopic();
+        renderSidebar();
+        renderActiveTopic();
     });
 }
 
+function updateThemeButton(isDark) {
+    const icon = document.getElementById('themeIcon');
+    const label = document.getElementById('themeLabel');
+    if (icon) {
+        icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+    if (label) {
+        label.textContent = isDark ? 'Mode Terang' : 'Mode Malam';
+    }
+}
+
 // =========================================================================
-// 3. FULLSCREEN PRESENTATION MODE CONTROLLER
+// 3. SIDEBAR RENDERING & SEARCH FILTER
 // =========================================================================
-function togglePresentationMode() {
-    if (!document.fullscreenElement) {
-        const docEl = document.documentElement;
-        const requestFs = docEl.requestFullscreen ||
-                          docEl.webkitRequestFullscreen ||
-                          docEl.mozRequestFullScreen ||
-                          docEl.msRequestFullscreen;
-        if (requestFs) {
-            requestFs.call(docEl).catch(err => {
-                console.warn('Fullscreen request failed:', err);
-            });
+function getFilteredTopics() {
+    return window.KOMPRE_TOPICS.filter(topic => {
+        if (activeCategory !== 'all' && topic.category !== activeCategory) {
+            return false;
         }
+        if (searchQuery) {
+            const haystack = `${topic.id} ${topic.title} ${topic.summary} ${topic.takeaway} ${topic.html}`.toLowerCase();
+            return haystack.includes(searchQuery);
+        }
+        return true;
+    });
+}
+
+function renderSidebar() {
+    const listEl = document.getElementById('topicNavList');
+    if (!listEl) return;
+
+    const filtered = getFilteredTopics();
+    listEl.innerHTML = '';
+
+    if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="padding: 20px; text-align: center; color: var(--text-muted); font-size: 13.5px;">Topik tidak ditemukan.</div>`;
+        updateMasteryBadge();
+        return;
+    }
+
+    let lastGroup = null;
+    filtered.forEach(topic => {
+        if (topic.category !== lastGroup) {
+            lastGroup = topic.category;
+            const groupLabel = document.createElement('div');
+            groupLabel.className = 'topic-nav-group-label';
+            groupLabel.textContent = topic.category === 'pendidikan'
+                ? 'Bagian I: Pendidikan (1–19)'
+                : 'Bagian II: Fisika (20–29)';
+            listEl.appendChild(groupLabel);
+        }
+
+        const btn = document.createElement('button');
+        btn.className = 'topic-nav-item' + (topic.id === activeTopicId ? ' active' : '');
+        const numStr = topic.id < 10 ? '0' + topic.id : String(topic.id);
+        const checkHtml = masteredIds.has(topic.id)
+            ? '<i class="fa-solid fa-circle-check topic-check-icon" title="Sudah Paham"></i>'
+            : '';
+
+        btn.innerHTML = `
+            <span class="topic-nav-num">${numStr}</span>
+            <span class="topic-nav-title">${topic.title}</span>
+            ${checkHtml}
+        `;
+        btn.addEventListener('click', () => {
+            selectTopic(topic.id);
+            document.body.classList.remove('sidebar-open');
+        });
+        listEl.appendChild(btn);
+    });
+
+    updateMasteryBadge();
+}
+
+function updateMasteryBadge() {
+    const badge = document.getElementById('masteryCounter');
+    if (badge) {
+        badge.textContent = `${masteredIds.size} / ${window.KOMPRE_TOPICS.length} Paham`;
+    }
+}
+
+// =========================================================================
+// 4. TOPIC SELECTION & READER RENDERING
+// =========================================================================
+function selectTopic(topicId) {
+    activeTopicId = topicId;
+    window.history.replaceState(null, '', `#topik-${topicId}`);
+    renderSidebar();
+    renderActiveTopic();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goToAdjacentTopic(delta) {
+    const idx = window.KOMPRE_TOPICS.findIndex(t => t.id === activeTopicId);
+    if (idx === -1) return;
+    const nextIdx = idx + delta;
+    if (nextIdx >= 0 && nextIdx < window.KOMPRE_TOPICS.length) {
+        selectTopic(window.KOMPRE_TOPICS[nextIdx].id);
+    }
+}
+
+function toggleMastery(topicId) {
+    if (masteredIds.has(topicId)) {
+        masteredIds.delete(topicId);
     } else {
-        const exitFs = document.exitFullscreen ||
-                       document.webkitExitFullscreen ||
-                       document.mozCancelFullScreen ||
-                       document.msExitFullscreen;
-        if (exitFs) {
-            exitFs.call(document);
-        }
+        masteredIds.add(topicId);
     }
+    try {
+        localStorage.setItem(STORAGE_MASTERY_KEY, JSON.stringify([...masteredIds]));
+    } catch (e) {
+        console.warn('Could not save mastery:', e);
+    }
+    renderSidebar();
+    renderActiveTopic();
 }
 
-const btnFullscreen = document.getElementById('btnFullscreen');
-if (btnFullscreen) {
-    btnFullscreen.addEventListener('click', togglePresentationMode);
+function renderActiveTopic() {
+    const container = document.getElementById('readerContainer');
+    if (!container) return;
+
+    const idx = window.KOMPRE_TOPICS.findIndex(t => t.id === activeTopicId);
+    const topic = window.KOMPRE_TOPICS[idx] || window.KOMPRE_TOPICS[0];
+    const prevTopic = idx > 0 ? window.KOMPRE_TOPICS[idx - 1] : null;
+    const nextTopic = idx < window.KOMPRE_TOPICS.length - 1 ? window.KOMPRE_TOPICS[idx + 1] : null;
+    const isMastered = masteredIds.has(topic.id);
+    const numStr = topic.id < 10 ? '0' + topic.id : String(topic.id);
+
+    container.innerHTML = `
+        <div class="topic-hero-card">
+            <div class="topic-meta-row">
+                <span class="topic-badge ${topic.category === 'fisika' ? 'physics' : ''}">
+                    <i class="fa-solid ${topic.category === 'fisika' ? 'fa-atom' : 'fa-book-open'}"></i>
+                    Topik ${numStr} / 29 &bull; ${topic.categoryLabel}
+                </span>
+                <button class="mastery-toggle-btn ${isMastered ? 'mastered' : ''}" onclick="toggleMastery(${topic.id})">
+                    <i class="fa-${isMastered ? 'solid' : 'regular'} fa-circle-check"></i>
+                    ${isMastered ? 'Sudah Paham' : 'Tandai Sudah Paham'}
+                </button>
+            </div>
+            <h1 class="topic-heading">${topic.id}. ${topic.title}</h1>
+            <p style="margin: 0; font-size: 14.5px; color: var(--text-muted);">${topic.summary}</p>
+        </div>
+
+        ${topic.html}
+
+        <div class="study-takeaway">
+            <div class="study-takeaway-label">
+                <i class="fa-solid fa-lightbulb"></i> Inti Jawaban Sidang (Kesimpulan)
+            </div>
+            <p>${topic.takeaway}</p>
+        </div>
+
+        <div class="reader-footer-nav">
+            <button class="nav-step-btn" ${prevTopic ? `onclick="selectTopic(${prevTopic.id})"` : 'disabled'}>
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>${prevTopic ? `${prevTopic.id}. ${prevTopic.title}` : 'Awal Materi'}</span>
+            </button>
+            <button class="nav-step-btn" ${nextTopic ? `onclick="selectTopic(${nextTopic.id})"` : 'disabled'}>
+                <span>${nextTopic ? `${nextTopic.id}. ${nextTopic.title}` : 'Akhir Materi'}</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    `;
+
+    renderMathFormulas(container);
 }
-
-['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(evt => {
-    document.addEventListener(evt, handleFullscreenSync);
-});
-
-function handleFullscreenSync() {
-    const isFull = !!(document.fullscreenElement ||
-                      document.webkitFullscreenElement ||
-                      document.mozFullScreenElement ||
-                      document.msFullscreenElement);
-
-    document.body.classList.toggle('is-fullscreen', isFull);
-
-    const fsLabel = document.getElementById('fsBtnLabel');
-    if (fsLabel) {
-        fsLabel.textContent = isFull ? 'Keluar (ESC)' : 'Presentasi (F)';
-    }
-
-    setTimeout(() => {
-        Reveal.layout();
-    }, 180);
-}
-
-let windowResizeTimer = null;
-window.addEventListener('resize', () => {
-    clearTimeout(windowResizeTimer);
-    windowResizeTimer = setTimeout(() => {
-        Reveal.layout();
-    }, 150);
-});
-
-const floatingBar = document.getElementById('floating-presentation-bar');
-document.addEventListener('mousemove', () => {
-    if (document.body.classList.contains('is-fullscreen') && floatingBar) {
-        floatingBar.classList.remove('idle-fade');
-        clearTimeout(mouseIdleTimer);
-        mouseIdleTimer = setTimeout(() => {
-            floatingBar.classList.add('idle-fade');
-        }, 2800);
-    }
-});
-
-document.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-
-    if (e.key === 'f' || e.key === 'F') {
-        e.preventDefault();
-        togglePresentationMode();
-    } else if (e.key === 'j' || e.key === 'J') {
-        e.preventDefault();
-        const menu = document.getElementById('slide-jump-menu');
-        if (menu) {
-            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
-        }
-    }
-});
 
 // =========================================================================
-// 4. KATEX MATH FORMULA AUTO-RENDER
+// 5. KATEX MATH FORMULA RENDERER
 // =========================================================================
-function renderMathFormulas() {
+function renderMathFormulas(targetEl) {
     if (typeof renderMathInElement === 'function') {
-        renderMathInElement(document.body, {
+        renderMathInElement(targetEl || document.body, {
             delimiters: [
                 { left: '$$', right: '$$', display: true },
                 { left: '$', right: '$', display: false }
             ],
             throwOnError: false
-        });
-    }
-}
-
-// =========================================================================
-// 5. UI SYNCHRONIZATION (BREADCRUMB, PROGRESS BAR, COUNTER)
-// =========================================================================
-function updateCustomUI(index) {
-    const total = Reveal.getTotalSlides();
-    const current = index + 1;
-
-    const formattedCurrent = current < 10 ? '0' + current : current;
-    const formattedTotal = total < 10 ? '0' + total : total;
-    const counterText = `${formattedCurrent} / ${formattedTotal}`;
-
-    const badge = document.getElementById('slideNumberBadge');
-    if (badge) badge.textContent = counterText;
-
-    const floatingCounter = document.getElementById('floatingCounterBadge');
-    if (floatingCounter) floatingCounter.textContent = counterText;
-
-    const progressBar = document.getElementById('deck-progress-bar');
-    if (progressBar) {
-        progressBar.style.width = ((current / total) * 100) + '%';
-    }
-
-    const currentSection = Reveal.getCurrentSlide();
-    const slideTitle = currentSection ? (currentSection.getAttribute('data-title') || 'Ujian Komprehensif') : '';
-    const breadcrumb = document.getElementById('current-slide-breadcrumb');
-    if (breadcrumb) {
-        breadcrumb.textContent = `Slide ${current}: ${slideTitle}`;
-    }
-
-    document.querySelectorAll('.jump-item').forEach((item, idx) => {
-        item.classList.toggle('active', idx === index);
-    });
-}
-
-// =========================================================================
-// 6. QUICK SLIDE JUMP MENU DRAWER
-// =========================================================================
-function initSlideJumpMenu() {
-    const menuContainer = document.getElementById('slide-jump-menu');
-    if (!menuContainer) return;
-
-    menuContainer.innerHTML = '';
-    const slides = document.querySelectorAll('.reveal .slides > section');
-
-    slides.forEach((slide, idx) => {
-        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
-        const item = document.createElement('div');
-        item.className = 'jump-item' + (idx === 0 ? ' active' : '');
-        item.innerHTML = `
-            <span class="jump-num">${idx + 1 < 10 ? '0' + (idx + 1) : idx + 1}</span>
-            <span>${title}</span>
-        `;
-        item.addEventListener('click', () => {
-            Reveal.slide(idx);
-            menuContainer.style.display = 'none';
-        });
-        menuContainer.appendChild(item);
-    });
-
-    const btnJump = document.getElementById('btnToggleJump');
-    if (btnJump) {
-        btnJump.addEventListener('click', (e) => {
-            e.stopPropagation();
-            menuContainer.style.display = menuContainer.style.display === 'flex' ? 'none' : 'flex';
-        });
-    }
-
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('#slide-jump-menu') && !e.target.closest('#btnToggleJump')) {
-            menuContainer.style.display = 'none';
-        }
-    });
-}
-
-// =========================================================================
-// 7. LIVE PRESENTATION STOPWATCH
-// =========================================================================
-function startTimer() {
-    if (timerInterval) clearInterval(timerInterval);
-    timerInterval = setInterval(() => {
-        if (timerRunning) {
-            timerSeconds++;
-            const mins = Math.floor(timerSeconds / 60);
-            const secs = timerSeconds % 60;
-            const timerEl = document.getElementById('timerText');
-            if (timerEl) {
-                timerEl.textContent =
-                    (mins < 10 ? '0' + mins : mins) + ':' + (secs < 10 ? '0' + secs : secs);
-            }
-        }
-    }, 1000);
-}
-
-const timerBox = document.getElementById('sessionTimer');
-if (timerBox) {
-    timerBox.addEventListener('click', () => {
-        timerRunning = !timerRunning;
-        timerBox.style.opacity = timerRunning ? '1' : '0.6';
-    });
-
-    timerBox.addEventListener('dblclick', () => {
-        timerSeconds = 0;
-        const timerEl = document.getElementById('timerText');
-        if (timerEl) timerEl.textContent = '00:00';
-    });
-}
-
-// =========================================================================
-// 8. CELEBRATION CONFETTI (CLOSING SLIDE)
-// =========================================================================
-function fireConfetti() {
-    if (typeof confetti === 'function') {
-        confetti({
-            particleCount: 120,
-            spread: 80,
-            origin: { y: 0.6 },
-            colors: ['#1b5e3a', '#65c447', '#53a497', '#f59e0b']
         });
     }
 }
