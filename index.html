@@ -43,7 +43,7 @@
     </script>
 
     <!-- Custom Presentation Stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=7.0">
+    <link rel="stylesheet" href="css/style.css?v=7.1">
 </head>
 <body>
 
@@ -218,15 +218,15 @@
                     <img src="assets/logo-uin.png" alt="Logo UIN SGD Bandung" class="template-uin-logo-sm">
                 </div>
 
-                <div class="slide-body" style="gap: 10px;">
+                <div class="slide-body" style="gap: 12px;">
                     <div class="grid-2-1 flex-1" style="gap: 16px;">
                         <!-- Bagian I: Pendidikan (19 Topik) -->
-                        <div class="glass-card anim-enter" style="padding: 12px 14px; justify-content: flex-start; gap: 8px;">
+                        <div class="glass-card anim-enter" style="padding: 16px 18px; justify-content: space-between; gap: 10px;">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <span style="font-weight: 800; font-size: 13.5px; color: var(--blue-primary);">
+                                <span style="font-weight: 800; font-size: 15px; color: var(--blue-primary);">
                                     <i class="fa-solid fa-book-open"></i> Bagian I: Materi Pendidikan (19 Topik)
                                 </span>
-                                <span class="metric-badge badge-emerald" style="font-size: 10px;">Klik topik untuk langsung menuju slide</span>
+                                <span class="metric-badge badge-emerald" style="font-size: 11px;">Klik topik untuk langsung menuju materi</span>
                             </div>
                             <div class="topic-matrix-grid">
                                 <button class="topic-pill-btn" onclick="jumpToTopic(2, 't1-snp')"><span class="topic-pill-num">01</span>Standar Nasional Pendidikan</button>
@@ -249,26 +249,29 @@
                                 <button class="topic-pill-btn" onclick="jumpToTopic(7, null)"><span class="topic-pill-num">18</span>STEM</button>
                                 <button class="topic-pill-btn" onclick="jumpToTopic(7, null)"><span class="topic-pill-num">19</span>Wahyu Memandu Ilmu</button>
                             </div>
+                            <div style="font-size: 12px; color: var(--text-muted); background: #f4faf6; border: 1px solid #cce3d5; border-radius: 10px; padding: 8px 12px;">
+                                <i class="fa-solid fa-lightbulb text-blue-accent"></i> <strong>Fokus Pendidikan:</strong> Landasan regulasi (SNP, UU Guru, Kurikulum, RPP), teori belajar, evaluasi, filsafat, perangkat KI/KD/IPK, hingga inovasi TPACK, STEM &amp; WMI.
+                            </div>
                         </div>
 
                         <!-- Bagian II: Fisika (10 Topik) -->
-                        <div class="glass-card anim-enter anim-delay-1" style="padding: 12px 14px; justify-content: flex-start; gap: 8px; border-top: 4px solid #0f766e;">
+                        <div class="glass-card anim-enter anim-delay-1" style="padding: 16px 18px; justify-content: space-between; gap: 10px; border-top: 4px solid #0f766e;">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <span style="font-weight: 800; font-size: 13.5px; color: #0f766e;">
+                                <span style="font-weight: 800; font-size: 15px; color: #0f766e;">
                                     <i class="fa-solid fa-atom"></i> Bagian II: Fisika (10 Topik)
                                 </span>
                             </div>
-                            <div class="topic-matrix-grid" style="grid-template-columns: 1fr;">
-                                <button class="topic-pill-btn physics" onclick="jumpToTopic(8, 't20-kuantum')"><span class="topic-pill-num">20</span>Fisika Kuantum</button>
-                                <button class="topic-pill-btn physics" onclick="jumpToTopic(8, 't21-inti')"><span class="topic-pill-num">21</span>Fisika Inti</button>
-                                <button class="topic-pill-btn physics" onclick="jumpToTopic(9, 't22-termo')"><span class="topic-pill-num">22</span>Termodinamika</button>
-                                <button class="topic-pill-btn physics" onclick="jumpToTopic(9, 't23-dasar')"><span class="topic-pill-num">23</span>Fisika Dasar</button>
-                                <button class="topic-pill-btn physics" onclick="jumpToTopic(10, 't24-fismat')"><span class="topic-pill-num">24</span>Fisika Matematika</button>
-                                <button class="topic-pill-btn physics" onclick="jumpToTopic(8, 't25-radiasi')"><span class="topic-pill-num">25</span>Radiasi Benda Hitam</button>
-                                <button class="topic-pill-btn physics" onclick="jumpToTopic(10, 't26-logika')"><span class="topic-pill-num">26</span>Gerbang Logika</button>
-                                <button class="topic-pill-btn physics" onclick="jumpToTopic(11, 't27-praktikum')"><span class="topic-pill-num">27</span>Macam-Macam Praktikum</button>
-                                <button class="topic-pill-btn physics" onclick="jumpToTopic(11, 't28-lab')"><span class="topic-pill-num">28</span>Penataan Laboratorium</button>
-                                <button class="topic-pill-btn physics" onclick="jumpToTopic(11, 't29-ipba')"><span class="topic-pill-num">29</span>IPBA (Bumi &amp; Antariksa)</button>
+                            <div class="topic-matrix-grid" style="grid-template-columns: 1fr; gap: 7px;">
+                                <button class="topic-pill-btn physics" style="padding: 7px 11px;" onclick="jumpToTopic(8, 't20-kuantum')"><span class="topic-pill-num">20</span>Fisika Kuantum</button>
+                                <button class="topic-pill-btn physics" style="padding: 7px 11px;" onclick="jumpToTopic(8, 't21-inti')"><span class="topic-pill-num">21</span>Fisika Inti</button>
+                                <button class="topic-pill-btn physics" style="padding: 7px 11px;" onclick="jumpToTopic(9, 't22-termo')"><span class="topic-pill-num">22</span>Termodinamika</button>
+                                <button class="topic-pill-btn physics" style="padding: 7px 11px;" onclick="jumpToTopic(9, 't23-dasar')"><span class="topic-pill-num">23</span>Fisika Dasar</button>
+                                <button class="topic-pill-btn physics" style="padding: 7px 11px;" onclick="jumpToTopic(10, 't24-fismat')"><span class="topic-pill-num">24</span>Fisika Matematika</button>
+                                <button class="topic-pill-btn physics" style="padding: 7px 11px;" onclick="jumpToTopic(8, 't25-radiasi')"><span class="topic-pill-num">25</span>Radiasi Benda Hitam</button>
+                                <button class="topic-pill-btn physics" style="padding: 7px 11px;" onclick="jumpToTopic(10, 't26-logika')"><span class="topic-pill-num">26</span>Gerbang Logika</button>
+                                <button class="topic-pill-btn physics" style="padding: 7px 11px;" onclick="jumpToTopic(11, 't27-praktikum')"><span class="topic-pill-num">27</span>Macam-Macam Praktikum</button>
+                                <button class="topic-pill-btn physics" style="padding: 7px 11px;" onclick="jumpToTopic(11, 't28-lab')"><span class="topic-pill-num">28</span>Penataan Laboratorium</button>
+                                <button class="topic-pill-btn physics" style="padding: 7px 11px;" onclick="jumpToTopic(11, 't29-ipba')"><span class="topic-pill-num">29</span>IPBA (Bumi &amp; Antariksa)</button>
                             </div>
                         </div>
                     </div>
@@ -299,42 +302,41 @@
 
                     <!-- Tab 1: SNP -->
                     <div id="t1-snp" class="kompre-tab-panel active">
-                        <div class="glass-card" style="padding: 12px 16px;">
-                            <div style="font-size: 13px; color: var(--text-body); line-height: 1.5;">
-                                <strong>Standar Nasional Pendidikan (SNP)</strong> adalah kriteria minimal sistem pendidikan di Indonesia untuk menjamin mutu pendidikan secara nasional (<strong>PP No. 57 Tahun 2021</strong> jo. <strong>PP No. 4 Tahun 2022</strong>), sebagai pedoman merencanakan, melaksanakan, dan mengevaluasi pendidikan.
-                            </div>
+                        <div class="kompre-def-card">
+                            <strong>Standar Nasional Pendidikan (SNP):</strong> Kriteria minimal sistem pendidikan di Indonesia untuk menjamin mutu pendidikan secara nasional (<strong>PP No. 57 Tahun 2021</strong> jo. <strong>PP No. 4 Tahun 2022</strong>) sebagai pedoman perencanaan, pelaksanaan, dan evaluasi.
                         </div>
-                        <div class="grid-4 flex-1" style="gap: 10px;">
-                            <div class="card card-accent-blue" style="padding: 10px 12px;"><div style="font-weight:700; font-size:12px; color:var(--blue-primary);">1. SKL</div><p style="font-size:11px;">Kemampuan minimal lulusan: sikap, pengetahuan, &amp; keterampilan.</p></div>
-                            <div class="card card-accent-teal" style="padding: 10px 12px;"><div style="font-weight:700; font-size:12px; color:#0f766e;">2. Standar Isi</div><p style="font-size:11px;">Ruang lingkup materi &amp; tingkat kompetensi tiap jenjang.</p></div>
-                            <div class="card card-accent-blue" style="padding: 10px 12px;"><div style="font-weight:700; font-size:12px; color:var(--blue-primary);">3. Standar Proses</div><p style="font-size:11px;">Pelaksanaan pembelajaran efektif, interaktif, &amp; berpusat pada siswa.</p></div>
-                            <div class="card card-accent-teal" style="padding: 10px 12px;"><div style="font-weight:700; font-size:12px; color:#0f766e;">4. Penilaian Pendidikan</div><p style="font-size:11px;">Mekanisme, prosedur, &amp; instrumen penilaian hasil belajar.</p></div>
-                            <div class="card card-accent-teal" style="padding: 10px 12px;"><div style="font-weight:700; font-size:12px; color:#0f766e;">5. Pendidik &amp; PTK</div><p style="font-size:11px;">Kualifikasi akademik &amp; kompetensi guru, kepsek, &amp; tendik.</p></div>
-                            <div class="card card-accent-blue" style="padding: 10px 12px;"><div style="font-weight:700; font-size:12px; color:var(--blue-primary);">6. Sarana &amp; Prasarana</div><p style="font-size:11px;">Kriteria minimal ruang kelas, lab, perpustakaan, &amp; alat belajar.</p></div>
-                            <div class="card card-accent-teal" style="padding: 10px 12px;"><div style="font-weight:700; font-size:12px; color:#0f766e;">7. Pengelolaan</div><p style="font-size:11px;">Perencanaan, pelaksanaan, &amp; pengawasan kegiatan efektif/efisien.</p></div>
-                            <div class="card card-accent-blue" style="padding: 10px 12px;"><div style="font-weight:700; font-size:12px; color:var(--blue-primary);">8. Pembiayaan</div><p style="font-size:11px;">Komponen &amp; besaran biaya operasional penyelenggaraan pendidikan.</p></div>
+                        <div class="grid-4 flex-1" style="gap: 12px;">
+                            <div class="card card-accent-blue" style="padding: 14px 16px; justify-content: center;"><div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:4px;">1. SKL</div><p style="font-size:12.5px; line-height:1.5;">Kemampuan minimal lulusan: sikap, pengetahuan, &amp; keterampilan.</p></div>
+                            <div class="card card-accent-teal" style="padding: 14px 16px; justify-content: center;"><div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:4px;">2. Standar Isi</div><p style="font-size:12.5px; line-height:1.5;">Ruang lingkup materi &amp; tingkat kompetensi tiap jenjang.</p></div>
+                            <div class="card card-accent-blue" style="padding: 14px 16px; justify-content: center;"><div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:4px;">3. Standar Proses</div><p style="font-size:12.5px; line-height:1.5;">Pelaksanaan pembelajaran efektif, interaktif, &amp; berpusat pada siswa.</p></div>
+                            <div class="card card-accent-teal" style="padding: 14px 16px; justify-content: center;"><div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:4px;">4. Penilaian Pendidikan</div><p style="font-size:12.5px; line-height:1.5;">Mekanisme, prosedur, &amp; instrumen penilaian hasil belajar.</p></div>
+                            <div class="card card-accent-teal" style="padding: 14px 16px; justify-content: center;"><div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:4px;">5. Pendidik &amp; PTK</div><p style="font-size:12.5px; line-height:1.5;">Kualifikasi akademik &amp; kompetensi guru, kepsek, &amp; tendik.</p></div>
+                            <div class="card card-accent-blue" style="padding: 14px 16px; justify-content: center;"><div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:4px;">6. Sarana &amp; Prasarana</div><p style="font-size:12.5px; line-height:1.5;">Kriteria minimal ruang kelas, lab, perpustakaan, &amp; alat belajar.</p></div>
+                            <div class="card card-accent-teal" style="padding: 14px 16px; justify-content: center;"><div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:4px;">7. Pengelolaan</div><p style="font-size:12.5px; line-height:1.5;">Perencanaan, pelaksanaan, &amp; pengawasan kegiatan efektif/efisien.</p></div>
+                            <div class="card card-accent-blue" style="padding: 14px 16px; justify-content: center;"><div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:4px;">8. Pembiayaan</div><p style="font-size:12.5px; line-height:1.5;">Komponen &amp; besaran biaya operasional penyelenggaraan pendidikan.</p></div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Kesimpulan:</strong> SNP menjadi tolok ukur mutu pendidikan nasional yang mencakup 8 standar utama sesuai PP No. 57 Tahun 2021 jo. PP No. 4 Tahun 2022.
                         </div>
                     </div>
 
                     <!-- Tab 2: Kompetensi Guru -->
                     <div id="t2-guru" class="kompre-tab-panel">
-                        <div class="glass-card" style="padding: 10px 16px;">
-                            <div style="font-size: 13px;">
-                                <strong>Kompetensi Guru (UU No. 14 Tahun 2005 tentang Guru dan Dosen):</strong> Seperangkat pengetahuan, keterampilan, dan sikap yang harus dimiliki, dihayati, dan dikuasai guru dalam tugas profesionalnya.
-                            </div>
+                        <div class="kompre-def-card">
+                            <strong>Kompetensi Guru (UU No. 14 Tahun 2005):</strong> Seperangkat pengetahuan, keterampilan, dan sikap yang harus dimiliki, dihayati, dan dikuasai guru dalam melaksanakan tugas profesionalnya sebagai pendidik.
                         </div>
-                        <div class="grid-2 flex-1" style="gap: 12px;">
-                            <div class="glass-card accent-bar-left" style="padding: 12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">1. Kompetensi Pedagogik</div>
+                        <div class="grid-2 flex-1" style="gap: 14px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:4px;">1. Kompetensi Pedagogik</div>
                                 <ul class="compact-list">
                                     <li>Memahami karakteristik peserta didik.</li>
-                                    <li>Merancang dan melaksanakan pembelajaran.</li>
+                                    <li>Merancang &amp; melaksanakan pembelajaran.</li>
                                     <li>Memanfaatkan teknologi dan media pembelajaran.</li>
                                     <li>Melaksanakan evaluasi hasil belajar &amp; mengembangkan potensi siswa.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card accent-bar-emerald" style="padding: 12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">2. Kompetensi Kepribadian</div>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:4px;">2. Kompetensi Kepribadian</div>
                                 <ul class="compact-list">
                                     <li>Berakhlak mulia dan berwibawa.</li>
                                     <li>Dewasa, stabil, dan bijaksana.</li>
@@ -342,16 +344,16 @@
                                     <li>Memiliki etos kerja dan tanggung jawab yang tinggi.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card accent-bar-left" style="padding: 12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">3. Kompetensi Profesional</div>
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:4px;">3. Kompetensi Profesional</div>
                                 <ul class="compact-list">
                                     <li>Penguasaan konsep, struktur, dan metode keilmuan secara luas &amp; mendalam.</li>
                                     <li>Pengembangan materi pembelajaran secara kreatif.</li>
                                     <li>Pemanfaatan TI &amp; pengembangan profesional berkelanjutan.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card accent-bar-emerald" style="padding: 12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">4. Kompetensi Sosial</div>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:4px;">4. Kompetensi Sosial</div>
                                 <ul class="compact-list">
                                     <li>Komunikasi &amp; interaksi efektif dengan peserta didik.</li>
                                     <li>Berkolaborasi dengan sesama guru &amp; tenaga kependidikan.</li>
@@ -359,28 +361,29 @@
                                 </ul>
                             </div>
                         </div>
+                        <div class="conclusion-banner">
+                            <strong>Kesimpulan:</strong> Keempat kompetensi guru (pedagogik, kepribadian, profesional, sosial) saling berkaitan dan menjadi fondasi mewujudkan pembelajaran berkualitas.
+                        </div>
                     </div>
 
                     <!-- Tab 3: Kurikulum -->
                     <div id="t3-kurikulum" class="kompre-tab-panel">
-                        <div class="glass-card" style="padding: 12px 16px;">
-                            <div style="font-size: 13px; line-height: 1.55;">
-                                <strong>UU No. 20 Tahun 2003 Pasal 1 ayat (19):</strong> <em>&ldquo;Kurikulum adalah seperangkat rencana dan pengaturan mengenai tujuan, isi, dan bahan pelajaran serta cara yang digunakan sebagai pedoman penyelenggaraan kegiatan pembelajaran untuk mencapai tujuan pendidikan tertentu.&rdquo;</em>
-                            </div>
+                        <div class="kompre-def-card">
+                            <strong>UU No. 20 Tahun 2003 Pasal 1 ayat (19):</strong> <em>&ldquo;Kurikulum adalah seperangkat rencana dan pengaturan mengenai tujuan, isi, dan bahan pelajaran serta cara yang digunakan sebagai pedoman penyelenggaraan kegiatan pembelajaran untuk mencapai tujuan pendidikan tertentu.&rdquo;</em>
                         </div>
-                        <div class="grid-2 flex-1" style="gap: 14px;">
-                            <div class="glass-card" style="padding: 14px 18px;">
-                                <div style="font-weight:800; font-size:14px; color:var(--blue-primary); margin-bottom:8px;">Fungsi Kurikulum</div>
-                                <ul class="compact-list" style="font-size:12.5px; gap:6px;">
+                        <div class="grid-2 flex-1" style="gap: 16px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15.5px; color:var(--blue-primary); margin-bottom:6px;">Fungsi Kurikulum</div>
+                                <ul class="compact-list" style="gap: 8px;">
                                     <li>Sebagai <strong>pedoman</strong> dalam pelaksanaan pembelajaran.</li>
                                     <li>Sebagai <strong>acuan</strong> untuk mencapai tujuan pendidikan.</li>
                                     <li>Sebagai <strong>dasar</strong> penyusunan program dan evaluasi pembelajaran.</li>
                                     <li>Sebagai <strong>alat</strong> mengembangkan potensi siswa sesuai kebutuhan masyarakat &amp; perkembangan IPTEK.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card" style="padding: 14px 18px;">
-                                <div style="font-weight:800; font-size:14px; color:#0f766e; margin-bottom:8px;">4 Komponen Utama Kurikulum</div>
-                                <ul class="compact-list" style="font-size:12.5px; gap:6px;">
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15.5px; color:#0f766e; margin-bottom:6px;">4 Komponen Utama Kurikulum</div>
+                                <ul class="compact-list" style="gap: 8px;">
                                     <li><strong>1. Tujuan:</strong> Arah tujuan pembelajaran atau pendidikan yang dicapai.</li>
                                     <li><strong>2. Isi / Materi:</strong> Bahan ajar dan struktur konsep pembelajaran.</li>
                                     <li><strong>3. Strategi / Metode:</strong> Cara pelaksanaan proses pembelajaran.</li>
@@ -395,24 +398,22 @@
 
                     <!-- Tab 4: RPP -->
                     <div id="t4-rpp" class="kompre-tab-panel">
-                        <div class="glass-card" style="padding: 12px 16px;">
-                            <div style="font-size: 13px; line-height: 1.5;">
-                                <strong>Permendikbud No. 22 Tahun 2016:</strong> <em>&ldquo;Rencana kegiatan pembelajaran tatap muka untuk satu pertemuan atau lebih yang dikembangkan dari silabus untuk mengarahkan kegiatan pembelajaran peserta didik dalam upaya mencapai Kompetensi Dasar (KD).&rdquo;</em>
-                            </div>
+                        <div class="kompre-def-card">
+                            <strong>Permendikbud No. 22 Tahun 2016:</strong> <em>&ldquo;Rencana kegiatan pembelajaran tatap muka untuk satu pertemuan atau lebih yang dikembangkan dari silabus untuk mengarahkan kegiatan pembelajaran peserta didik dalam upaya mencapai Kompetensi Dasar (KD).&rdquo;</em>
                         </div>
-                        <div class="grid-2 flex-1" style="gap: 14px;">
-                            <div class="glass-card" style="padding: 14px 18px;">
-                                <div style="font-weight:800; font-size:14px; color:var(--blue-primary); margin-bottom:8px;">Fungsi RPP</div>
-                                <ul class="compact-list" style="font-size:12.5px; gap:6px;">
+                        <div class="grid-2 flex-1" style="gap: 16px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15.5px; color:var(--blue-primary); margin-bottom:6px;">Fungsi RPP</div>
+                                <ul class="compact-list" style="gap: 8px;">
                                     <li>Pedoman bagi guru dalam melaksanakan pembelajaran.</li>
                                     <li>Membantu mengorganisasikan kegiatan belajar secara sistematis.</li>
                                     <li>Memudahkan pencapaian tujuan pembelajaran.</li>
                                     <li>Menjadi acuan pelaksanaan penilaian hasil belajar.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card" style="padding: 14px 18px;">
-                                <div style="font-weight:800; font-size:14px; color:#0f766e; margin-bottom:8px;">7 Komponen Utama RPP</div>
-                                <ol class="compact-list" style="font-size:12px; gap:4px; list-style-type:decimal;">
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15.5px; color:#0f766e; margin-bottom:6px;">7 Komponen Utama RPP</div>
+                                <ol class="compact-list" style="gap: 5px; list-style-type: decimal;">
                                     <li>Identitas mata pelajaran.</li>
                                     <li>Tujuan pembelajaran.</li>
                                     <li>Materi pembelajaran.</li>
@@ -422,6 +423,9 @@
                                     <li>Penilaian hasil belajar.</li>
                                 </ol>
                             </div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Kesimpulan:</strong> RPP adalah rencana kegiatan pembelajaran yang disusun guru sebagai pedoman agar pembelajaran berlangsung terarah, sistematis, dan efektif.
                         </div>
                     </div>
                 </div>
@@ -450,33 +454,33 @@
 
                     <!-- Tab 5: Teori Pembelajaran -->
                     <div id="t5-teori" class="kompre-tab-panel active">
-                        <div class="grid-3" style="gap: 10px;">
-                            <div class="glass-card" style="padding: 11px 14px;">
-                                <div style="font-weight:800; font-size:13px; color:var(--blue-primary);">1. Behaviorisme</div>
-                                <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;"><em>Ivan Pavlov, Thorndike, B.F. Skinner</em></div>
-                                <p style="font-size:11.5px;">Perubahan perilaku teramati akibat stimulus–respons, penguatan (<em>reinforcement</em>) &amp; hukuman; guru mengendalikan proses.</p>
+                        <div class="grid-3 flex-1" style="gap: 12px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary);">1. Behaviorisme</div>
+                                <div style="font-size:12px; color:var(--text-muted); margin-bottom:2px;"><em>Ivan Pavlov, Thorndike, B.F. Skinner</em></div>
+                                <p style="font-size:13px; line-height:1.55;">Perubahan perilaku teramati akibat stimulus–respons, penguatan (<em>reinforcement</em>) &amp; hukuman; guru mengendalikan proses.</p>
                             </div>
-                            <div class="glass-card" style="padding: 11px 14px;">
-                                <div style="font-weight:800; font-size:13px; color:#0f766e;">2. Kognitivisme</div>
-                                <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;"><em>Jean Piaget, Jerome Bruner</em></div>
-                                <p style="font-size:11.5px;">Menekankan proses mental (berpikir, mengingat, memecahkan masalah), pengolahan informasi &amp; struktur kognitif.</p>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15px; color:#0f766e;">2. Kognitivisme</div>
+                                <div style="font-size:12px; color:var(--text-muted); margin-bottom:2px;"><em>Jean Piaget, Jerome Bruner</em></div>
+                                <p style="font-size:13px; line-height:1.55;">Menekankan proses mental (berpikir, mengingat, memecahkan masalah), pengolahan informasi &amp; struktur kognitif.</p>
                             </div>
-                            <div class="glass-card" style="padding: 11px 14px;">
-                                <div style="font-weight:800; font-size:13px; color:var(--blue-primary);">3. Konstruktivisme</div>
-                                <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;"><em>Jean Piaget, Lev Vygotsky</em></div>
-                                <p style="font-size:11.5px;">Siswa membangun pengetahuannya sendiri secara aktif melalui pengalaman &amp; interaksi; guru sebagai fasilitator.</p>
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary);">3. Konstruktivisme</div>
+                                <div style="font-size:12px; color:var(--text-muted); margin-bottom:2px;"><em>Jean Piaget, Lev Vygotsky</em></div>
+                                <p style="font-size:13px; line-height:1.55;">Siswa membangun pengetahuannya sendiri secara aktif melalui pengalaman &amp; interaksi; guru sebagai fasilitator.</p>
                             </div>
                         </div>
-                        <div class="grid-2" style="gap: 12px;">
-                            <div class="glass-card" style="padding: 11px 14px;">
-                                <div style="font-weight:800; font-size:13px; color:#0f766e;">4. Humanistik</div>
-                                <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;"><em>Abraham Maslow, Carl Rogers</em></div>
-                                <p style="font-size:11.5px;">Pengembangan potensi diri menyeluruh (kognitif, afektif, psikomotor), memperhatikan minat/kebutuhan siswa agar bermakna.</p>
+                        <div class="grid-2 flex-1" style="gap: 14px;">
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15px; color:#0f766e;">4. Humanistik</div>
+                                <div style="font-size:12px; color:var(--text-muted); margin-bottom:2px;"><em>Abraham Maslow, Carl Rogers</em></div>
+                                <p style="font-size:13px; line-height:1.55;">Pengembangan potensi diri menyeluruh (kognitif, afektif, psikomotor), memperhatikan minat/kebutuhan siswa agar bermakna.</p>
                             </div>
-                            <div class="glass-card" style="padding: 11px 14px;">
-                                <div style="font-weight:800; font-size:13px; color:var(--blue-primary);">5. Konektivisme</div>
-                                <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;"><em>George Siemens, Stephen Downes</em></div>
-                                <p style="font-size:11.5px;">Belajar melalui jaringan informasi &amp; teknologi digital (internet); kemampuan mencari dan mengelola informasi sangat penting.</p>
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary);">5. Konektivisme</div>
+                                <div style="font-size:12px; color:var(--text-muted); margin-bottom:2px;"><em>George Siemens, Stephen Downes</em></div>
+                                <p style="font-size:13px; line-height:1.55;">Belajar melalui jaringan informasi &amp; teknologi digital (internet); kemampuan mencari dan mengelola informasi sangat penting.</p>
                             </div>
                         </div>
                         <div class="conclusion-banner">
@@ -589,15 +593,13 @@
 
                     <!-- Tab 8 -->
                     <div id="t8-penilaian" class="kompre-tab-panel active">
-                        <div class="glass-card" style="padding: 11px 16px;">
-                            <div style="font-size: 13px;">
-                                <strong>Permendikbud No. 23 Tahun 2016:</strong> Penilaian adalah proses pengumpulan dan pengolahan informasi secara sistematis dan berkesinambungan untuk mengukur pencapaian hasil belajar peserta didik.
-                            </div>
+                        <div class="kompre-def-card">
+                            <strong>Permendikbud No. 23 Tahun 2016:</strong> Penilaian adalah proses pengumpulan dan pengolahan informasi secara sistematis dan berkesinambungan untuk mengukur pencapaian hasil belajar peserta didik.
                         </div>
-                        <div class="grid-2 flex-1" style="gap: 14px;">
-                            <div class="glass-card" style="padding: 14px 18px;">
-                                <div style="font-weight:800; font-size:14px; color:var(--blue-primary); margin-bottom:8px;">5 Tujuan Penilaian</div>
-                                <ul class="compact-list" style="font-size:12.5px; gap:5px;">
+                        <div class="grid-2 flex-1" style="gap: 16px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15.5px; color:var(--blue-primary); margin-bottom:6px;">5 Tujuan Penilaian</div>
+                                <ul class="compact-list" style="gap:7px;">
                                     <li>Mengetahui tingkat pencapaian kompetensi peserta didik.</li>
                                     <li>Memantau kemajuan belajar peserta didik.</li>
                                     <li>Memberikan umpan balik perbaikan proses pembelajaran.</li>
@@ -605,9 +607,9 @@
                                     <li>Dasar pengambilan keputusan pendidikan.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card" style="padding: 14px 18px;">
-                                <div style="font-weight:800; font-size:14px; color:#0f766e; margin-bottom:8px;">4 Fungsi Penilaian</div>
-                                <ul class="compact-list" style="font-size:12.5px; gap:6px;">
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15.5px; color:#0f766e; margin-bottom:6px;">4 Fungsi Penilaian</div>
+                                <ul class="compact-list" style="gap:8px;">
                                     <li><strong>1. Formatif:</strong> Memperbaiki proses pembelajaran selama berlangsung.</li>
                                     <li><strong>2. Sumatif:</strong> Mengetahui hasil belajar pada akhir program pembelajaran.</li>
                                     <li><strong>3. Diagnostik:</strong> Mengidentifikasi kesulitan belajar peserta didik.</li>
@@ -615,35 +617,38 @@
                                 </ul>
                             </div>
                         </div>
+                        <div class="conclusion-banner">
+                            <strong>Kesimpulan:</strong> Penilaian adalah proses sistematis mengumpulkan dan mengolah informasi untuk mengukur capaian belajar sekaligus memperbaiki kualitas pembelajaran.
+                        </div>
                     </div>
 
                     <!-- Tab 9 -->
                     <div id="t9-macam" class="kompre-tab-panel">
-                        <div class="grid-2 flex-1" style="gap: 12px;">
-                            <div class="glass-card" style="padding: 12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">1. Berdasarkan Fungsinya</div>
+                        <div class="grid-2 flex-1" style="gap: 14px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:4px;">1. Berdasarkan Fungsinya</div>
                                 <ul class="compact-list">
                                     <li><strong>Diagnostik:</strong> Mengetahui kemampuan awal, kesulitan &amp; kebutuhan siswa sebelum belajar.</li>
                                     <li><strong>Formatif:</strong> Selama proses pembelajaran untuk memantau kemajuan &amp; memberi umpan balik.</li>
                                     <li><strong>Sumatif:</strong> Pada akhir pembelajaran/semester untuk mengetahui capaian hasil belajar.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card" style="padding: 12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">2. Berdasarkan Waktu Pelaksanaannya</div>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:4px;">2. Berdasarkan Waktu Pelaksanaannya</div>
                                 <ul class="compact-list">
                                     <li><strong>Pretest:</strong> Dilakukan sebelum pembelajaran dimulai untuk mengukur kemampuan awal.</li>
                                     <li><strong>Posttest:</strong> Dilakukan setelah pembelajaran selesai untuk mengukur hasil belajar yang dicapai.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card" style="padding: 12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">3. Berdasarkan Tekniknya</div>
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:4px;">3. Berdasarkan Tekniknya</div>
                                 <ul class="compact-list">
                                     <li><strong>Tes:</strong> Tertulis (pilihan ganda, esai), lisan, dan praktik/kinerja.</li>
                                     <li><strong>Non-tes:</strong> Observasi, wawancara, angket/kuesioner, penilaian diri, &amp; penilaian antarteman.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card" style="padding: 12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">4. Berdasarkan Aspek yang Dinilai</div>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:4px;">4. Berdasarkan Aspek yang Dinilai</div>
                                 <ul class="compact-list">
                                     <li><strong>Sikap (Afektif):</strong> Perilaku, nilai, dan karakter.</li>
                                     <li><strong>Pengetahuan (Kognitif):</strong> Penguasaan konsep, fakta, dan pemahaman.</li>
@@ -651,29 +656,33 @@
                                 </ul>
                             </div>
                         </div>
+                        <div class="conclusion-banner">
+                            <strong>Kesimpulan:</strong> Macam penilaian meliputi diagnostik, formatif, sumatif; tes &amp; non-tes; serta aspek sikap, pengetahuan, dan keterampilan secara menyeluruh.
+                        </div>
                     </div>
 
                     <!-- Tab 10 -->
                     <div id="t10-autentik" class="kompre-tab-panel">
-                        <div class="glass-card" style="padding: 10px 16px;">
-                            <div style="font-size: 13px;">
-                                <strong>Penilaian Autentik (<em>Authentic Assessment</em>):</strong> Penilaian menyeluruh atas kemampuan nyata/kontekstual memadukan sikap, pengetahuan, dan keterampilan mulai dari <em>input</em>, proses, hingga hasil (<strong>Permendikbud No. 23/2016</strong>).
-                            </div>
+                        <div class="kompre-def-card">
+                            <strong>Penilaian Autentik (<em>Authentic Assessment</em>):</strong> Penilaian menyeluruh atas kemampuan nyata/kontekstual memadukan sikap, pengetahuan, dan keterampilan mulai dari <em>input</em>, proses, hingga hasil (<strong>Permendikbud No. 23/2016</strong>).
                         </div>
-                        <div class="grid-2 flex-1" style="gap: 12px;">
-                            <div class="glass-card" style="padding: 12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">Ciri-Ciri &amp; 5 Bentuk</div>
-                                <ul class="compact-list">
+                        <div class="grid-2 flex-1" style="gap: 16px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:6px;">Ciri-Ciri &amp; 5 Bentuk Penilaian Autentik</div>
+                                <ul class="compact-list" style="gap:7px;">
                                     <li>Menilai kemampuan nyata/kontekstual, terpadu (afektif-kognitif-psikomotor), berorientasi proses &amp; hasil, serta beragam instrumen.</li>
-                                    <li><strong>Bentuk:</strong> (1) Penilaian kinerja (<em>performance</em>), (2) Penilaian proyek, (3) Portofolio, (4) Observasi, (5) Penilaian diri &amp; antarteman.</li>
+                                    <li><strong>5 Bentuk:</strong> (1) Penilaian kinerja (<em>performance</em>), (2) Penilaian proyek, (3) Portofolio, (4) Observasi, (5) Penilaian diri &amp; antarteman.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card accent-bar-emerald" style="padding: 12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">Contoh pada Materi Suhu &amp; Kalor</div>
-                                <p style="font-size:12.5px; line-height:1.55;">
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:6px;">Contoh pada Materi Suhu &amp; Kalor</div>
+                                <p style="font-size:13.5px; line-height:1.6;">
                                     Guru tidak hanya memberi tes tertulis, tetapi juga <strong>mengamati sikap</strong> saat praktikum, <strong>menilai laporan percobaan</strong>, menilai <strong>keterampilan menggunakan termometer</strong>, serta memberi <strong>proyek poster</strong> penerapan perpindahan kalor.
                                 </p>
                             </div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Kesimpulan:</strong> Penilaian autentik memberikan gambaran utuh kompetensi siswa melalui tugas kontekstual yang memadukan sikap, pengetahuan, dan keterampilan.
                         </div>
                     </div>
 
@@ -725,39 +734,40 @@
 
                     <!-- Tab 11 -->
                     <div id="t11-filsafat" class="kompre-tab-panel active">
-                        <div class="grid-2 flex-1" style="gap: 14px;">
-                            <div class="glass-card" style="padding: 14px 18px; justify-content: space-between;">
-                                <div>
-                                    <div style="font-weight:800; font-size:14px; color:var(--blue-primary); margin-bottom:6px;">Ki Hajar Dewantara &amp; Relevansi Abad 21</div>
-                                    <p style="font-size:12px; line-height:1.5; margin-bottom:8px;">
-                                        Mengkaji hakikat tujuan pendidikan, peserta didik, pengetahuan, &amp; nilai agar pembelajaran menuntun kodrat anak menuju keselamatan dan kebahagiaan setinggi-tingginya.
-                                    </p>
-                                    <ul class="compact-list">
-                                        <li><strong><em>Ing Ngarsa Sung Tuladha</em>:</strong> Di depan memberi teladan.</li>
-                                        <li><strong><em>Ing Madya Mangun Karsa</em>:</strong> Di tengah membangun semangat.</li>
-                                        <li><strong><em>Tut Wuri Handayani</em>:</strong> Di belakang memberi dorongan.</li>
-                                    </ul>
-                                </div>
-                                <div style="font-size:11.5px; background:var(--blue-subtle); padding:7px 10px; border-radius:8px; margin-top:8px;">
+                        <div class="grid-2 flex-1" style="gap: 16px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15.5px; color:var(--blue-primary); margin-bottom:4px;">Ki Hajar Dewantara &amp; Relevansi Abad 21</div>
+                                <p style="font-size:13px; line-height:1.55; margin-bottom:6px;">
+                                    Mengkaji hakikat tujuan pendidikan, peserta didik, pengetahuan, &amp; nilai agar pembelajaran menuntun kodrat anak menuju keselamatan dan kebahagiaan setinggi-tingginya.
+                                </p>
+                                <ul class="compact-list">
+                                    <li><strong><em>Ing Ngarsa Sung Tuladha</em>:</strong> Di depan memberi teladan.</li>
+                                    <li><strong><em>Ing Madya Mangun Karsa</em>:</strong> Di tengah membangun semangat.</li>
+                                    <li><strong><em>Tut Wuri Handayani</em>:</strong> Di belakang memberi dorongan.</li>
+                                </ul>
+                                <div class="formula-box" style="text-align:left; font-size:12.5px; margin-top:4px;">
                                     <strong>Aliran Utama:</strong> Idealisme, Realisme, Pragmatisme, Naturalisme, Eksistensialisme.
                                 </div>
                             </div>
-                            <div class="glass-card" style="padding: 14px 18px;">
-                                <div style="font-weight:800; font-size:14px; color:#0f766e; margin-bottom:8px;">3 Landasan Utama Filsafat Pendidikan</div>
-                                <ul class="compact-list" style="font-size:12.5px; gap:8px;">
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15.5px; color:#0f766e; margin-bottom:6px;">3 Landasan Utama Filsafat Pendidikan</div>
+                                <ul class="compact-list" style="gap: 10px;">
                                     <li><strong>1. Ontologi:</strong> Hakikat keberadaan manusia &amp; pendidikan (<em>contoh:</em> peserta didik punya potensi berpikir dan berkembang).</li>
                                     <li><strong>2. Epistemologi:</strong> Hakikat pengetahuan dan cara memperolehnya (<em>contoh:</em> melalui pengamatan, eksperimen, &amp; penyelidikan).</li>
                                     <li><strong>3. Aksiologi:</strong> Nilai, etika, dan tujuan pendidikan (<em>contoh:</em> ilmu fisika digunakan memahami fenomena alam &amp; memecahkan masalah kehidupan).</li>
                                 </ul>
                             </div>
                         </div>
+                        <div class="conclusion-banner">
+                            <strong>Kesimpulan:</strong> Filsafat pendidikan menjadi dasar perancangan pembelajaran agar tidak sekadar transfer pengetahuan, tetapi mengembangkan potensi manusia secara utuh.
+                        </div>
                     </div>
 
                     <!-- Tab 16 -->
                     <div id="t16-bloom" class="kompre-tab-panel">
-                        <div class="grid-2-1 flex-1" style="gap: 14px;">
-                            <div class="glass-card" style="padding: 12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">Ranah Kognitif (Revisi Anderson &amp; Krathwohl, 2001)</div>
+                        <div class="grid-2-1 flex-1" style="gap: 16px;">
+                            <div class="glass-card" style="padding: 14px 18px;">
+                                <div style="font-weight:800; font-size:14.5px; color:var(--blue-primary); margin-bottom:8px;">Ranah Kognitif (Revisi Anderson &amp; Krathwohl, 2001)</div>
                                 <div class="table-responsive">
                                     <table class="modern-table compact">
                                         <thead><tr><th>Level</th><th>Dimensi Proses</th><th>Contoh KKO</th><th>Kategori</th></tr></thead>
@@ -772,16 +782,19 @@
                                     </table>
                                 </div>
                             </div>
-                            <div style="display:flex; flex-direction:column; gap:12px;">
-                                <div class="glass-card" style="padding:12px 16px; flex:1;">
-                                    <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">Ranah Afektif (Sikap)</div>
-                                    <p style="font-size:12px; line-height:1.55;">Menerima (<strong>A1</strong>) &rarr; Menanggapi (<strong>A2</strong>) &rarr; Menghargai (<strong>A3</strong>) &rarr; Mengorganisasi (<strong>A4</strong>) &rarr; Karakterisasi (<strong>A5</strong>).</p>
+                            <div style="display:flex; flex-direction:column; gap:14px;">
+                                <div class="glass-card accent-bar-emerald" style="flex:1;">
+                                    <div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:4px;">Ranah Afektif (Sikap)</div>
+                                    <p style="font-size:13.5px; line-height:1.6;">Menerima (<strong>A1</strong>) &rarr; Menanggapi (<strong>A2</strong>) &rarr; Menghargai (<strong>A3</strong>) &rarr; Mengorganisasi (<strong>A4</strong>) &rarr; Karakterisasi (<strong>A5</strong>).</p>
                                 </div>
-                                <div class="glass-card" style="padding:12px 16px; flex:1;">
-                                    <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">Ranah Psikomotorik (Keterampilan)</div>
-                                    <p style="font-size:12px; line-height:1.55;">Meniru (<strong>P1</strong>) &rarr; Memanipulasi (<strong>P2</strong>) &rarr; Presisi (<strong>P3</strong>) &rarr; Artikulasi (<strong>P4</strong>) &rarr; Naturalisasi (<strong>P5</strong>).</p>
+                                <div class="glass-card accent-bar-left" style="flex:1;">
+                                    <div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:4px;">Ranah Psikomotorik (Keterampilan)</div>
+                                    <p style="font-size:13.5px; line-height:1.6;">Meniru (<strong>P1</strong>) &rarr; Memanipulasi (<strong>P2</strong>) &rarr; Presisi (<strong>P3</strong>) &rarr; Artikulasi (<strong>P4</strong>) &rarr; Naturalisasi (<strong>P5</strong>).</p>
                                 </div>
                             </div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Kesimpulan:</strong> Taksonomi Bloom menjadi pedoman penyusunan IPK, tujuan pembelajaran, dan soal dari tingkat berpikir rendah (LOTS: C1–C3) hingga tinggi (HOTS: C4–C6).
                         </div>
                     </div>
                 </div>
@@ -810,47 +823,53 @@
 
                     <!-- Tab 12 -->
                     <div id="t12-ki" class="kompre-tab-panel active">
-                        <div class="glass-card" style="padding: 10px 16px;">
-                            <div style="font-size: 13px;"><strong>Kompetensi Inti (KI):</strong> Tingkat kemampuan untuk mencapai SKL pada tiap tingkat kelas/program, berfungsi sebagai <em>organizing element</em> bagi KD.</div>
+                        <div class="kompre-def-card">
+                            <strong>Kompetensi Inti (KI):</strong> Tingkat kemampuan untuk mencapai SKL pada tiap tingkat kelas/program, berfungsi sebagai unsur pengorganisasi (<em>organizing element</em>) bagi KD.
                         </div>
-                        <div class="grid-4 flex-1" style="gap: 12px;">
-                            <div class="glass-card accent-bar-left" style="padding:14px;"><div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">KI-1 Spiritual</div><p style="font-size:12px;">Menghayati dan mengamalkan ajaran agama yang dianutnya.</p></div>
-                            <div class="glass-card accent-bar-emerald" style="padding:14px;"><div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">KI-2 Sosial</div><p style="font-size:12px;">Perilaku jujur, disiplin, tanggung jawab, peduli, santun, responsif, &amp; proaktif.</p></div>
-                            <div class="glass-card accent-bar-left" style="padding:14px;"><div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">KI-3 Pengetahuan</div><p style="font-size:12px;">Memahami, menerapkan, &amp; menganalisis pengetahuan faktual, konseptual, prosedural, metakognitif.</p></div>
-                            <div class="glass-card accent-bar-emerald" style="padding:14px;"><div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">KI-4 Keterampilan</div><p style="font-size:12px;">Mengolah, menalar, &amp; menyaji dalam ranah konkret dan abstrak secara mandiri.</p></div>
+                        <div class="grid-4 flex-1" style="gap: 14px;">
+                            <div class="glass-card accent-bar-left"><div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:4px;">KI-1 Spiritual</div><p style="font-size:13px; line-height:1.55;">Menghayati dan mengamalkan ajaran agama yang dianutnya.</p></div>
+                            <div class="glass-card accent-bar-emerald"><div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:4px;">KI-2 Sosial</div><p style="font-size:13px; line-height:1.55;">Perilaku jujur, disiplin, tanggung jawab, peduli, santun, responsif, &amp; proaktif.</p></div>
+                            <div class="glass-card accent-bar-left"><div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:4px;">KI-3 Pengetahuan</div><p style="font-size:13px; line-height:1.55;">Memahami, menerapkan, &amp; menganalisis pengetahuan faktual, konseptual, prosedural, metakognitif.</p></div>
+                            <div class="glass-card accent-bar-emerald"><div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:4px;">KI-4 Keterampilan</div><p style="font-size:13px; line-height:1.55;">Mengolah, menalar, &amp; menyaji dalam ranah konkret dan abstrak secara mandiri.</p></div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Kesimpulan:</strong> KI adalah jembatan antara SKL dan KD yang mengintegrasikan sikap spiritual, sikap sosial, pengetahuan, dan keterampilan secara vertikal dan horizontal.
                         </div>
                     </div>
 
                     <!-- Tab 13 -->
                     <div id="t13-kd" class="kompre-tab-panel">
-                        <div class="grid-2 flex-1" style="gap: 14px;">
-                            <div class="glass-card" style="padding: 14px 18px;">
-                                <div style="font-weight:800; font-size:14px; color:var(--blue-primary); margin-bottom:8px;">Karakteristik KD &amp; Indikator</div>
-                                <ul class="compact-list" style="font-size:12.5px; gap:6px;">
+                        <div class="grid-2 flex-1" style="gap: 16px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15.5px; color:var(--blue-primary); margin-bottom:6px;">Karakteristik KD &amp; Indikator</div>
+                                <ul class="compact-list" style="gap:8px;">
                                     <li>Kemampuan &amp; materi minimal tiap mata pelajaran yang mengacu pada KI.</li>
                                     <li>Terbagi atas ranah <strong>Pengetahuan (3.x)</strong> dan <strong>Keterampilan (4.x)</strong> pada Fisika.</li>
                                     <li>Tiap KD dijabarkan menjadi minimal dua indikator menggunakan <strong>Kata Kerja Operasional (KKO)</strong> yang terukur.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card accent-bar-emerald" style="padding: 14px 18px;">
-                                <div style="font-weight:800; font-size:14px; color:#0f766e; margin-bottom:8px;">Contoh KD 3.5 Fisika SMA</div>
-                                <p style="font-size:12px; line-height:1.5; margin-bottom:8px;"><em>&ldquo;Menganalisis pengaruh kalor dan perpindahan kalor yang meliputi karakteristik termal suatu bahan, kapasitas, dan konduktivitas kalor pada kehidupan sehari-hari.&rdquo;</em></p>
-                                <div style="font-size:12px; background:#f4faf6; padding:8px 10px; border-radius:8px; border:1px solid #cce3d5;">
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15.5px; color:#0f766e; margin-bottom:6px;">Contoh KD 3.5 Fisika SMA</div>
+                                <p style="font-size:13px; line-height:1.55; margin-bottom:8px;"><em>&ldquo;Menganalisis pengaruh kalor dan perpindahan kalor yang meliputi karakteristik termal suatu bahan, kapasitas, dan konduktivitas kalor pada kehidupan sehari-hari.&rdquo;</em></p>
+                                <div class="formula-box" style="text-align:left; font-size:12.5px;">
                                     <strong>Contoh Indikator:</strong> (1) Menjelaskan konsep kalor jenis &amp; kapasitas kalor; (2) Menganalisis laju perpindahan kalor konduksi, konveksi, &amp; radiasi.
                                 </div>
                             </div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Kesimpulan:</strong> KD adalah penjabaran operasional dari KI pada tiap mata pelajaran, sedangkan indikator adalah penanda terukur ketercapaian KD.
                         </div>
                     </div>
 
                     <!-- Tab 14 -->
                     <div id="t14-ipk" class="kompre-tab-panel">
-                        <div class="glass-card" style="padding: 10px 16px;">
-                            <div style="font-size: 13px;"><strong>IPK (Indikator Pencapaian Kompetensi):</strong> Perilaku terukur/terobservasi yang menunjukkan ketercapaian KD sebagai acuan penilaian mata pelajaran.</div>
+                        <div class="kompre-def-card">
+                            <strong>IPK (Indikator Pencapaian Kompetensi):</strong> Perilaku yang dapat diukur dan/atau diobservasi untuk menunjukkan ketercapaian Kompetensi Dasar (KD) tertentu sebagai acuan penilaian mata pelajaran.
                         </div>
-                        <div class="grid-3 flex-1" style="gap: 12px;">
-                            <div class="glass-card accent-bar-left" style="padding:14px;"><div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">1. IPK Penunjang (Jembatan)</div><p style="font-size:12px;">Indikator prasyarat dengan tingkat kognitif di bawah KD untuk membantu siswa menguasai konsep dasar.</p></div>
-                            <div class="glass-card accent-bar-emerald" style="padding:14px;"><div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">2. IPK Kunci (Target)</div><p style="font-size:12px;">Indikator minimal yang setara dengan tuntutan KKO pada KD dan <strong>wajib diujikan</strong>.</p></div>
-                            <div class="glass-card accent-bar-purple" style="padding:14px;"><div style="font-weight:800; font-size:13.5px; color:#7c3aed; margin-bottom:6px;">3. IPK Pengayaan</div><p style="font-size:12px;">Indikator yang melampaui tuntutan KD bagi peserta didik berkemampuan di atas rata-rata.</p></div>
+                        <div class="grid-3 flex-1" style="gap: 14px;">
+                            <div class="glass-card accent-bar-left"><div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:4px;">1. IPK Penunjang (Jembatan)</div><p style="font-size:13px; line-height:1.55;">Indikator prasyarat dengan tingkat kognitif di bawah KD untuk membantu siswa menguasai konsep dasar.</p></div>
+                            <div class="glass-card accent-bar-emerald"><div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:4px;">2. IPK Kunci (Target)</div><p style="font-size:13px; line-height:1.55;">Indikator minimal yang setara dengan tuntutan KKO pada KD dan <strong>wajib diujikan</strong>.</p></div>
+                            <div class="glass-card accent-bar-purple"><div style="font-weight:800; font-size:15px; color:#7c3aed; margin-bottom:4px;">3. IPK Pengayaan</div><p style="font-size:13px; line-height:1.55;">Indikator yang melampaui tuntutan KD bagi peserta didik berkemampuan di atas rata-rata.</p></div>
                         </div>
                         <div class="conclusion-banner">
                             <strong>Prinsip Penyusunan:</strong> Menggunakan KKO terukur (<em>menjelaskan, menghitung, menganalisis, merancang</em>) dan menghindari kata kerja abstrak seperti <em>memahami</em> atau <em>mengetahui</em>.
@@ -874,58 +893,58 @@
                 </div>
 
                 <div class="slide-body">
-                    <div class="grid-3 flex-1" style="gap: 14px;">
+                    <div class="grid-3 flex-1" style="gap: 16px;">
                         <!-- 17. TPACK -->
-                        <div class="glass-card accent-bar-left anim-enter" style="padding: 14px 16px; justify-content: space-between;">
+                        <div class="glass-card accent-bar-left anim-enter" style="padding: 18px 20px; justify-content: space-between;">
                             <div>
-                                <div style="font-weight:800; font-size:14.5px; color:var(--blue-primary); margin-bottom:6px;">
+                                <div style="font-weight:800; font-size:16px; color:var(--blue-primary); margin-bottom:8px;">
                                     <i class="fa-solid fa-laptop-code"></i> 17. TPACK
                                 </div>
-                                <p style="font-size:11.5px; margin-bottom:8px;">Integrasi efektif 3 komponen pengetahuan guru:</p>
-                                <ul class="compact-list" style="font-size:11.5px;">
+                                <p style="font-size:13px; margin-bottom:10px; line-height:1.5;">Integrasi efektif 3 komponen pengetahuan guru:</p>
+                                <ul class="compact-list" style="gap:7px;">
                                     <li><strong>CK (<em>Content</em>):</strong> Penguasaan materi ajar.</li>
                                     <li><strong>PK (<em>Pedagogical</em>):</strong> Strategi, model, &amp; metode.</li>
                                     <li><strong>TK (<em>Technological</em>):</strong> Teknologi digital/non-digital.</li>
                                 </ul>
                             </div>
-                            <div style="background:var(--blue-subtle); border-radius:8px; padding:8px 10px; font-size:11px; margin-top:8px;">
+                            <div class="formula-box" style="text-align:left; font-size:12.5px; margin-top:10px;">
                                 <strong>Aplikasi Fisika:</strong> Mengajar <strong>Gerak Parabola</strong> (CK) dengan <strong>Discovery Learning</strong> (PK) berbantuan simulasi <strong>PhET &amp; Tracker</strong> (TK).
                             </div>
                         </div>
 
                         <!-- 18. STEM -->
-                        <div class="glass-card accent-bar-emerald anim-enter anim-delay-1" style="padding: 14px 16px; justify-content: space-between;">
+                        <div class="glass-card accent-bar-emerald anim-enter anim-delay-1" style="padding: 18px 20px; justify-content: space-between;">
                             <div>
-                                <div style="font-weight:800; font-size:14.5px; color:#0f766e; margin-bottom:6px;">
+                                <div style="font-weight:800; font-size:16px; color:#0f766e; margin-bottom:8px;">
                                     <i class="fa-solid fa-gears"></i> 18. STEM
                                 </div>
-                                <p style="font-size:11.5px; margin-bottom:8px;">Pendekatan interdisipliner pemecahan masalah nyata (melatih 4C):</p>
-                                <ul class="compact-list" style="font-size:11.5px;">
+                                <p style="font-size:13px; margin-bottom:10px; line-height:1.5;">Pendekatan interdisipliner pemecahan masalah nyata (melatih 4C):</p>
+                                <ul class="compact-list" style="gap:7px;">
                                     <li><strong>Science:</strong> Konduksi, konveksi, radiasi, isolator.</li>
                                     <li><strong>Technology:</strong> Termometer digital/sensor suhu.</li>
-                                    <li><strong>Engineering:</strong> Prototipe termos dari bahan bekas.</li>
+                                    <li><strong>Engineering:</strong> Prototipe termos bahan bekas.</li>
                                     <li><strong>Mathematics:</strong> Laju $\Delta T / \Delta t$ &amp; efisiensi termal.</li>
                                 </ul>
                             </div>
-                            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:8px 10px; font-size:11px; margin-top:8px;">
+                            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #0f766e; border-radius:10px; padding:10px 12px; font-size:12.5px; margin-top:10px;">
                                 <strong>Proyek Nyata:</strong> Merancang <strong>Termos Sederhana</strong> pada materi Kalor.
                             </div>
                         </div>
 
                         <!-- 19. WMI -->
-                        <div class="glass-card anim-enter anim-delay-2" style="padding: 14px 16px; justify-content: space-between; border-top: 4px solid #b45309;">
+                        <div class="glass-card anim-enter anim-delay-2" style="padding: 18px 20px; justify-content: space-between; border-top: 4px solid #b45309;">
                             <div>
-                                <div style="font-weight:800; font-size:14.5px; color:#b45309; margin-bottom:6px;">
+                                <div style="font-weight:800; font-size:16px; color:#b45309; margin-bottom:8px;">
                                     <i class="fa-solid fa-mosque"></i> 19. Wahyu Memandu Ilmu
                                 </div>
-                                <p style="font-size:11.5px; margin-bottom:8px;">Paradigma keilmuan khas <strong>UIN SGD Bandung</strong> (integrasi wahyu &amp; sains modern, anti-dikotomi):</p>
-                                <ul class="compact-list" style="font-size:11.5px;">
+                                <p style="font-size:13px; margin-bottom:10px; line-height:1.5;">Paradigma keilmuan khas <strong>UIN SGD Bandung</strong> (integrasi wahyu &amp; sains modern, anti-dikotomi):</p>
+                                <ul class="compact-list" style="gap:7px;">
                                     <li><strong>Poros Roda:</strong> Nilai Ketuhanan (Wahyu).</li>
                                     <li><strong>Jari-jari:</strong> Rumpun ilmu (sains, fisika, sosial).</li>
                                     <li><strong>Ban Luar:</strong> Realitas masyarakat &amp; peradaban.</li>
                                 </ul>
                             </div>
-                            <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:8px 10px; font-size:11px; margin-top:8px;">
+                            <div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #b45309; border-radius:10px; padding:10px 12px; font-size:12.5px; margin-top:10px;">
                                 <strong>Fisika &amp; Etika:</strong> Mengkaji alam sebagai <em>ayat kauniyah</em>, kejujuran data praktikum, &amp; melahirkan ilmuwan <em>ulul albab</em>.
                             </div>
                         </div>
@@ -956,62 +975,71 @@
 
                     <!-- Tab 20 -->
                     <div id="t20-kuantum" class="kompre-tab-panel active">
-                        <div class="grid-2 flex-1" style="gap: 12px;">
-                            <div class="glass-card" style="padding:12px 16px; gap:8px;">
-                                <div style="font-weight:800; font-size:13px; color:var(--blue-primary);">1. Kuantisasi Energi (Max Planck)</div>
+                        <div class="grid-2 flex-1" style="gap: 16px;">
+                            <div class="glass-card accent-bar-left" style="gap:10px;">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary);">1. Kuantisasi Energi (Max Planck)</div>
                                 <div class="formula-box">$$E = n \cdot h \cdot f = \frac{n \cdot h \cdot c}{\lambda}$$ ($h = 6,626 \times 10^{-34}\text{ J}\cdot\text{s}$)</div>
-                                <div style="font-weight:800; font-size:13px; color:#0f766e; margin-top:4px;">2. Efek Fotolistrik (Albert Einstein)</div>
+                                <div style="font-weight:800; font-size:15px; color:#0f766e; margin-top:4px;">2. Efek Fotolistrik (Albert Einstein)</div>
                                 <div class="formula-box">$$E_k = h f - W_0$$ (syarat pelepasan elektron: $f > f_0$)</div>
                             </div>
-                            <div class="glass-card" style="padding:12px 16px; gap:8px;">
-                                <div style="font-weight:800; font-size:13px; color:var(--blue-primary);">3. Dualisme Gelombang-Partikel (de Broglie)</div>
+                            <div class="glass-card accent-bar-emerald" style="gap:10px;">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary);">3. Dualisme Gelombang-Partikel (de Broglie)</div>
                                 <div class="formula-box">$$\lambda = \frac{h}{p} = \frac{h}{m v}$$</div>
-                                <div style="font-weight:800; font-size:13px; color:#0f766e; margin-top:4px;">4. Ketidakpastian Heisenberg &amp; Pers. Schrödinger</div>
-                                <div class="formula-box">$$\Delta x \cdot \Delta p \ge \frac{\hbar}{2}$$ &bull; Fungsi gelombang ($\psi$) menyatakan probabilitas posisi partikel.</div>
+                                <div style="font-weight:800; font-size:15px; color:#0f766e; margin-top:4px;">4. Ketidakpastian Heisenberg &amp; Pers. Schrödinger</div>
+                                <div class="formula-box">$$\Delta x \cdot \Delta p \ge \frac{\hbar}{2}$$ Fungsi gelombang ($\psi$) menyatakan probabilitas posisi partikel.</div>
                             </div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Inti Fisika Kuantum:</strong> Energi bersifat diskrit (terkuantisasi dalam foton), partikel memiliki sifat gelombang, dan posisi-momentum dibatasi prinsip ketidakpastian.
                         </div>
                     </div>
 
                     <!-- Tab 21 -->
                     <div id="t21-inti" class="kompre-tab-panel">
-                        <div class="grid-3 flex-1" style="gap: 12px;">
-                            <div class="glass-card" style="padding:14px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">1. Defek Massa &amp; Energi Ikat</div>
-                                <div class="formula-box" style="font-size:11.5px; margin-bottom:8px;">$$\Delta m = (Z m_p + (A-Z) m_n) - m_{\text{inti}}$$</div>
-                                <div class="formula-box" style="font-size:11.5px;">$$E = \Delta m \cdot c^2 = \Delta m \times 931,5\text{ MeV}$$</div>
+                        <div class="grid-3 flex-1" style="gap: 14px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:6px;">1. Defek Massa &amp; Energi Ikat</div>
+                                <div class="formula-box" style="font-size:12.5px; margin-bottom:8px;">$$\Delta m = (Z m_p + (A-Z) m_n) - m_{\text{inti}}$$</div>
+                                <div class="formula-box" style="font-size:12.5px;">$$E = \Delta m \cdot c^2 = \Delta m \times 931,5\text{ MeV}$$</div>
                             </div>
-                            <div class="glass-card" style="padding:14px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">2. Peluruhan Radioaktif</div>
-                                <p style="font-size:12px; margin-bottom:8px;">Pemancaran sinar $\alpha$, $\beta$, atau $\gamma$ dengan waktu paruh $T_{1/2}$:</p>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:6px;">2. Peluruhan Radioaktif</div>
+                                <p style="font-size:13px; margin-bottom:8px;">Pemancaran sinar $\alpha$, $\beta$, atau $\gamma$ dengan waktu paruh $T_{1/2}$:</p>
                                 <div class="formula-box">$$N_t = N_0 \left(\frac{1}{2}\right)^{\frac{t}{T_{1/2}}}$$</div>
                             </div>
-                            <div class="glass-card" style="padding:14px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">3. Reaksi Inti (Fisi &amp; Fusi)</div>
-                                <ul class="compact-list" style="font-size:12px; gap:6px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:6px;">3. Reaksi Inti (Fisi &amp; Fusi)</div>
+                                <ul class="compact-list" style="gap:8px;">
                                     <li><strong>Fisi:</strong> Pembelahan inti berat menjadi inti lebih ringan (contoh: reaktor <strong>PLTN</strong>).</li>
                                     <li><strong>Fusi:</strong> Penggabungan inti ringan menjadi inti lebih berat (contoh: energi <strong>Matahari</strong>).</li>
                                 </ul>
                             </div>
                         </div>
+                        <div class="conclusion-banner">
+                            <strong>Inti Fisika Inti:</strong> Gaya inti kuat mengikat proton-neutron; selisih massa ($\Delta m$) berubah menjadi energi ikat inti ($E = \Delta m c^2$).
+                        </div>
                     </div>
 
                     <!-- Tab 25 -->
                     <div id="t25-radiasi" class="kompre-tab-panel">
-                        <div class="grid-3 flex-1" style="gap: 12px;">
-                            <div class="glass-card" style="padding:14px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">1. Hukum Stefan-Boltzmann</div>
+                        <div class="grid-3 flex-1" style="gap: 14px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:6px;">1. Hukum Stefan-Boltzmann</div>
                                 <div class="formula-box">$$I = \frac{P}{A} = e \cdot \sigma \cdot T^4$$</div>
-                                <p style="font-size:11.5px; margin-top:8px;">$\sigma = 5,67 \times 10^{-8}\text{ W/m}^2\text{K}^4$, emisivitas $e = 1$ untuk benda hitam sempurna.</p>
+                                <p style="font-size:13px; margin-top:8px; line-height:1.5;">$\sigma = 5,67 \times 10^{-8}\text{ W/m}^2\text{K}^4$, emisivitas $e = 1$ untuk benda hitam sempurna.</p>
                             </div>
-                            <div class="glass-card" style="padding:14px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">2. Hukum Pergeseran Wien</div>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:6px;">2. Hukum Pergeseran Wien</div>
                                 <div class="formula-box">$$\lambda_{\text{maks}} \cdot T = C$$</div>
-                                <p style="font-size:11.5px; margin-top:8px;">Konstanta Wien $C = 2,898 \times 10^{-3}\text{ m}\cdot\text{K}$.</p>
+                                <p style="font-size:13px; margin-top:8px; line-height:1.5;">Konstanta Wien $C = 2,898 \times 10^{-3}\text{ m}\cdot\text{K}$.</p>
                             </div>
-                            <div class="glass-card" style="padding:14px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#b45309; margin-bottom:6px;">3. Bencana Ultraviolet</div>
-                                <p style="font-size:12px; line-height:1.5;">Teori fisika klasik gagal menjelaskan spektrum pada $\lambda$ pendek. <strong>Planck</strong> menyelesaikannya dengan kuantisasi energi ($E = n h f$).</p>
+                            <div class="glass-card accent-bar-amber">
+                                <div style="font-weight:800; font-size:15px; color:#b45309; margin-bottom:6px;">3. Bencana Ultraviolet</div>
+                                <p style="font-size:13.5px; line-height:1.6;">Teori fisika klasik gagal menjelaskan spektrum pada $\lambda$ pendek. <strong>Planck</strong> menyelesaikannya dengan kuantisasi energi ($E = n h f$).</p>
                             </div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Inti Radiasi Benda Hitam:</strong> Benda hitam ideal menyerap seluruh radiasi datang dan memancarkan energi termal sebanding dengan $T^4$.
                         </div>
                     </div>
                 </div>
@@ -1039,55 +1067,61 @@
 
                     <!-- Tab 22 -->
                     <div id="t22-termo" class="kompre-tab-panel active">
-                        <div class="grid-2 flex-1" style="gap: 14px;">
-                            <div class="glass-card" style="padding:14px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:8px;">4 Hukum Termodinamika ($Q, W, T, U$)</div>
-                                <ul class="compact-list" style="font-size:12px; gap:6px;">
+                        <div class="grid-2 flex-1" style="gap: 16px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15.5px; color:var(--blue-primary); margin-bottom:6px;">4 Hukum Termodinamika ($Q, W, T, U$)</div>
+                                <ul class="compact-list" style="gap:8px;">
                                     <li><strong>Hukum ke-0:</strong> Kesetimbangan termal (dasar kerja termometer).</li>
                                     <li><strong>Hukum I (Kekekalan Energi):</strong> $Q = \Delta U + W$.</li>
                                     <li><strong>Hukum II:</strong> Kalor mengalir spontan suhu tinggi &rarr; rendah ($\Delta S \ge 0$). Efisiensi Carnot: $\eta = \left(1 - \frac{T_2}{T_1}\right) \times 100\%$.</li>
                                     <li><strong>Hukum III:</strong> Suhu nol mutlak ($0\text{ K}$) tidak dapat dicapai dalam jumlah langkah berhingga.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card" style="padding:14px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:8px;">4 Proses Termodinamika</div>
-                                <div class="grid-2" style="gap:10px; flex:1;">
-                                    <div class="formula-box" style="text-align:left; font-size:12px;"><strong>Isobarik:</strong><br>$P$ tetap ($W = P\Delta V$)</div>
-                                    <div class="formula-box" style="text-align:left; font-size:12px;"><strong>Isokhorik:</strong><br>$V$ tetap ($W = 0$)</div>
-                                    <div class="formula-box" style="text-align:left; font-size:12px;"><strong>Isotermal:</strong><br>$T$ tetap ($\Delta U = 0$)</div>
-                                    <div class="formula-box" style="text-align:left; font-size:12px;"><strong>Adiabatik:</strong><br>Tidak ada kalor ($Q = 0$)</div>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15.5px; color:#0f766e; margin-bottom:6px;">4 Proses Termodinamika</div>
+                                <div class="grid-2" style="gap:12px;">
+                                    <div class="formula-box" style="text-align:left; font-size:13px;"><strong>Isobarik:</strong><br>$P$ tetap ($W = P\Delta V$)</div>
+                                    <div class="formula-box" style="text-align:left; font-size:13px;"><strong>Isokhorik:</strong><br>$V$ tetap ($W = 0$)</div>
+                                    <div class="formula-box" style="text-align:left; font-size:13px;"><strong>Isotermal:</strong><br>$T$ tetap ($\Delta U = 0$)</div>
+                                    <div class="formula-box" style="text-align:left; font-size:13px;"><strong>Adiabatik:</strong><br>Tanpa kalor ($Q = 0$)</div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Inti Termodinamika:</strong> Mengkaji konversi kalor ($Q$) dan usaha ($W$) yang diatur oleh kekekalan energi (Hukum I) dan arah kenaikan entropi (Hukum II).
                         </div>
                     </div>
 
                     <!-- Tab 23 -->
                     <div id="t23-dasar" class="kompre-tab-panel">
-                        <div class="grid-3 flex-1" style="gap: 12px;">
-                            <div class="glass-card" style="padding:12px 14px;">
-                                <div style="font-weight:800; font-size:13px; color:var(--blue-primary); margin-bottom:6px;">1. Besaran &amp; Kinematika</div>
-                                <ul class="compact-list" style="font-size:11.5px;">
+                        <div class="grid-3 flex-1" style="gap: 14px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:14.5px; color:var(--blue-primary); margin-bottom:4px;">1. Besaran &amp; Kinematika</div>
+                                <ul class="compact-list" style="font-size:13px;">
                                     <li>7 besaran pokok &amp; besaran turunan.</li>
                                     <li>GLB, GLBB, &amp; Gerak Melingkar.</li>
                                 </ul>
-                                <div style="font-weight:800; font-size:13px; color:#0f766e; margin:8px 0 4px;">2. Dinamika (Hukum Newton)</div>
-                                <ul class="compact-list" style="font-size:11.5px;">
+                                <div style="font-weight:800; font-size:14.5px; color:#0f766e; margin:8px 0 4px;">2. Dinamika (Hukum Newton)</div>
+                                <ul class="compact-list" style="font-size:13px;">
                                     <li><strong>I:</strong> $\sum F = 0$ (Kelembaman)</li>
                                     <li><strong>II:</strong> $\sum F = m \cdot a$</li>
                                     <li><strong>III:</strong> $F_{\text{aksi}} = -F_{\text{reaksi}}$</li>
                                 </ul>
                             </div>
-                            <div class="glass-card" style="padding:12px 14px;">
-                                <div style="font-weight:800; font-size:13px; color:var(--blue-primary); margin-bottom:6px;">3. Usaha &amp; Energi</div>
-                                <div class="formula-box" style="font-size:11.5px; margin-bottom:6px;">$W = F \cdot s \cos\theta$<br>$E_{p1} + E_{k1} = E_{p2} + E_{k2}$</div>
-                                <div style="font-weight:800; font-size:13px; color:#0f766e; margin:6px 0 4px;">4. Momentum &amp; Impuls</div>
-                                <div class="formula-box" style="font-size:11.5px;">$p = m \cdot v$ &bull; $I = F \cdot \Delta t = \Delta p$</div>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:14.5px; color:var(--blue-primary); margin-bottom:6px;">3. Usaha &amp; Energi</div>
+                                <div class="formula-box" style="font-size:13px; margin-bottom:8px;">$W = F \cdot s \cos\theta$<br>$E_{p1} + E_{k1} = E_{p2} + E_{k2}$</div>
+                                <div style="font-weight:800; font-size:14.5px; color:#0f766e; margin:6px 0 4px;">4. Momentum &amp; Impuls</div>
+                                <div class="formula-box" style="font-size:13px;">$p = m \cdot v$ &bull; $I = F \cdot \Delta t = \Delta p$</div>
                             </div>
-                            <div class="glass-card" style="padding:12px 14px;">
-                                <div style="font-weight:800; font-size:13px; color:var(--blue-primary); margin-bottom:6px;">5. Listrik Statis &amp; Dinamis</div>
-                                <div class="formula-box" style="font-size:12px; margin-bottom:8px;"><strong>Hukum Coulomb:</strong><br>$$F = k \frac{q_1 q_2}{r^2}$$</div>
-                                <div class="formula-box" style="font-size:12px;"><strong>Hukum Ohm:</strong><br>$$V = I \cdot R$$</div>
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:14.5px; color:var(--blue-primary); margin-bottom:6px;">5. Listrik Statis &amp; Dinamis</div>
+                                <div class="formula-box" style="font-size:13px; margin-bottom:10px;"><strong>Hukum Coulomb:</strong><br>$$F = k \frac{q_1 q_2}{r^2}$$</div>
+                                <div class="formula-box" style="font-size:13px;"><strong>Hukum Ohm:</strong><br>$$V = I \cdot R$$</div>
                             </div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Inti Fisika Dasar:</strong> Fondasi fisika klasik mulai dari pengukuran, gerak, gaya Newton, kekekalan energi &amp; momentum, hingga kelistrikan dasar.
                         </div>
                     </div>
                 </div>
@@ -1115,30 +1149,35 @@
 
                     <!-- Tab 24 -->
                     <div id="t24-fismat" class="kompre-tab-panel active">
-                        <div class="grid-2 flex-1" style="gap: 12px;">
-                            <div class="glass-card" style="padding:14px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">1. Analisis Vektor</div>
-                                <p style="font-size:12.5px; line-height:1.5;"><em>Dot product</em> ($\vec{A} \cdot \vec{B}$), <em>cross product</em> ($\vec{A} \times \vec{B}$), Gradien ($\nabla \phi$), Divergensi ($\nabla \cdot \vec{F}$), &amp; Curl ($\nabla \times \vec{F}$).</p>
+                        <div class="grid-2 flex-1" style="gap: 14px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15.5px; color:var(--blue-primary); margin-bottom:4px;">1. Analisis Vektor</div>
+                                <p style="font-size:13.5px; line-height:1.6;"><em>Dot product</em> ($\vec{A} \cdot \vec{B}$), <em>cross product</em> ($\vec{A} \times \vec{B}$), Gradien ($\nabla \phi$), Divergensi ($\nabla \cdot \vec{F}$), &amp; Curl ($\nabla \times \vec{F}$).</p>
                             </div>
-                            <div class="glass-card" style="padding:14px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">2. Persamaan Diferensial (PDB &amp; PDP)</div>
-                                <p style="font-size:12.5px; line-height:1.5;">Pemodelan osilasi harmonik, persamaan gelombang, serta persamaan panas/difusi.</p>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15.5px; color:#0f766e; margin-bottom:4px;">2. Persamaan Diferensial (PDB &amp; PDP)</div>
+                                <p style="font-size:13.5px; line-height:1.6;">Pemodelan osilasi harmonik, persamaan gelombang, serta persamaan panas/difusi.</p>
                             </div>
-                            <div class="glass-card" style="padding:14px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">3. Deret &amp; Transformasi</div>
-                                <p style="font-size:12.5px; line-height:1.5;">Deret Taylor/Maclaurin, Deret Fourier, dan Transformasi Laplace.</p>
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15.5px; color:var(--blue-primary); margin-bottom:4px;">3. Deret &amp; Transformasi</div>
+                                <p style="font-size:13.5px; line-height:1.6;">Deret Taylor/Maclaurin, Deret Fourier, dan Transformasi Laplace untuk analisis sistem fisis.</p>
                             </div>
-                            <div class="glass-card" style="padding:14px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">4. Matriks &amp; Aljabar Linear</div>
-                                <p style="font-size:12.5px; line-height:1.5;">Nilai eigen (<em>eigenvalue</em>) dan vektor eigen (<em>eigenvector</em>) dalam mekanika kuantum dan klasik.</p>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15.5px; color:#0f766e; margin-bottom:4px;">4. Matriks &amp; Aljabar Linear</div>
+                                <p style="font-size:13.5px; line-height:1.6;">Nilai eigen (<em>eigenvalue</em>) dan vektor eigen (<em>eigenvector</em>) dalam mekanika kuantum dan klasik.</p>
                             </div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Inti Fisika Matematika:</strong> Metode matematika lanjut untuk memodelkan serta menyelesaikan persoalan sistem fisis secara analitik.
                         </div>
                     </div>
 
                     <!-- Tab 26 -->
                     <div id="t26-logika" class="kompre-tab-panel">
-                        <div class="glass-card flex-1" style="padding: 12px 16px;">
-                            <div style="font-size:12.5px; margin-bottom:6px;">Blok dasar sirkuit digital pemroses input biner ($0$ = <em>LOW</em>, $1$ = <em>HIGH</em>) berbasis Aljabar Boolean:</div>
+                        <div class="kompre-def-card">
+                            <strong>Gerbang Logika (<em>Logic Gates</em>):</strong> Blok dasar sirkuit digital pemroses input biner ($0$ = <em>LOW</em>, $1$ = <em>HIGH</em>) berdasarkan Aljabar Boolean.
+                        </div>
+                        <div class="glass-card flex-1" style="padding: 12px 18px;">
                             <div class="table-responsive">
                                 <table class="modern-table compact">
                                     <thead><tr><th>Gerbang</th><th>Persamaan Boolean</th><th>Aturan Output ($Y$)</th></tr></thead>
@@ -1181,53 +1220,62 @@
 
                     <!-- Tab 27 -->
                     <div id="t27-praktikum" class="kompre-tab-panel active">
-                        <div class="grid-3" style="gap: 10px;">
-                            <div class="glass-card" style="padding:12px 14px;"><div style="font-weight:800; font-size:13px; color:var(--blue-primary);">1. Praktikum Verifikasi</div><p style="font-size:12px;">Membuktikan hukum atau teori yang telah dipelajari sesuai prosedur baku.</p></div>
-                            <div class="glass-card" style="padding:12px 14px;"><div style="font-weight:800; font-size:13px; color:#0f766e;">2. Praktikum Inkuiri</div><p style="font-size:12px;">Siswa merancang sendiri prosedur percobaan untuk menemukan konsep.</p></div>
-                            <div class="glass-card" style="padding:12px 14px;"><div style="font-weight:800; font-size:13px; color:var(--blue-primary);">3. Praktikum Demonstrasi</div><p style="font-size:12px;">Guru memperagakan percobaan di depan kelas (untuk alat terbatas/berisiko tinggi).</p></div>
+                        <div class="grid-3 flex-1" style="gap: 12px;">
+                            <div class="glass-card accent-bar-left"><div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:4px;">1. Praktikum Verifikasi</div><p style="font-size:13px; line-height:1.55;">Membuktikan hukum atau teori yang telah dipelajari sesuai prosedur baku.</p></div>
+                            <div class="glass-card accent-bar-emerald"><div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:4px;">2. Praktikum Inkuiri</div><p style="font-size:13px; line-height:1.55;">Siswa merancang sendiri prosedur percobaan untuk menemukan konsep.</p></div>
+                            <div class="glass-card accent-bar-left"><div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:4px;">3. Praktikum Demonstrasi</div><p style="font-size:13px; line-height:1.55;">Guru memperagakan percobaan di depan kelas (untuk alat terbatas/berisiko tinggi).</p></div>
                         </div>
-                        <div class="grid-2 flex-1" style="gap: 12px;">
-                            <div class="glass-card" style="padding:12px 16px;"><div style="font-weight:800; font-size:13.5px; color:#0f766e;">4. Praktikum Virtual (<em>Virtual Lab</em>)</div><p style="font-size:12.5px;">Menggunakan simulasi digital (<strong>PhET, Crocodile Physics</strong>) untuk memvisualkan fenomena abstrak atau mikroskopis.</p></div>
-                            <div class="glass-card" style="padding:12px 16px;"><div style="font-weight:800; font-size:13.5px; color:var(--blue-primary);">5. Praktikum Proyek (<em>Project-Based</em>)</div><p style="font-size:12.5px;">Percobaan jangka panjang untuk menghasilkan produk atau alat fisika sederhana.</p></div>
+                        <div class="grid-2 flex-1" style="gap: 14px;">
+                            <div class="glass-card accent-bar-emerald"><div style="font-weight:800; font-size:15px; color:#0f766e; margin-bottom:4px;">4. Praktikum Virtual (<em>Virtual Lab</em>)</div><p style="font-size:13.5px; line-height:1.55;">Menggunakan simulasi digital (<strong>PhET, Crocodile Physics</strong>) untuk memvisualkan fenomena abstrak atau mikroskopis.</p></div>
+                            <div class="glass-card accent-bar-left"><div style="font-weight:800; font-size:15px; color:var(--blue-primary); margin-bottom:4px;">5. Praktikum Proyek (<em>Project-Based</em>)</div><p style="font-size:13.5px; line-height:1.55;">Percobaan jangka panjang untuk menghasilkan produk atau alat fisika sederhana.</p></div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Pemilihan Praktikum:</strong> Disesuaikan dengan tujuan pembelajaran (membuktikan vs menemukan konsep), ketersediaan alat, serta tingkat bahaya percobaan.
                         </div>
                     </div>
 
                     <!-- Tab 28 -->
                     <div id="t28-lab" class="kompre-tab-panel">
-                        <div class="grid-3 flex-1" style="gap: 14px;">
-                            <div class="glass-card accent-bar-left" style="padding:14px;">
-                                <div style="font-weight:800; font-size:14px; color:var(--blue-primary); margin-bottom:8px;">1. Tata Ruang Lab</div>
-                                <p style="font-size:12px; line-height:1.55;">Ruang praktikum (meja kokoh, listrik aman, ventilasi baik), ruang persiapan/gudang terpisah, &amp; ruang gelap khusus optik.</p>
+                        <div class="grid-3 flex-1" style="gap: 16px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15.5px; color:var(--blue-primary); margin-bottom:8px;">1. Tata Ruang Lab</div>
+                                <p style="font-size:13.5px; line-height:1.6;">Ruang praktikum (meja kokoh, instalasi listrik aman, ventilasi baik), ruang persiapan/gudang terpisah, &amp; ruang gelap khusus optik.</p>
                             </div>
-                            <div class="glass-card accent-bar-emerald" style="padding:14px;">
-                                <div style="font-weight:800; font-size:14px; color:#0f766e; margin-bottom:8px;">2. Penyimpanan Alat</div>
-                                <p style="font-size:12px; line-height:1.55;">Dikelompokkan per materi (Mekanika, Optik, Listrik, Termodinamika) atau bahan, berlabel inventaris &amp; kartu stok; alat presisi di lemari bebas lembap (<em>silica gel</em>).</p>
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15.5px; color:#0f766e; margin-bottom:8px;">2. Penyimpanan Alat</div>
+                                <p style="font-size:13.5px; line-height:1.6;">Dikelompokkan per materi (Mekanika, Optik, Listrik, Termodinamika) atau bahan, berlabel inventaris &amp; kartu stok; alat presisi di lemari bebas lembap (<em>silica gel</em>).</p>
                             </div>
-                            <div class="glass-card accent-bar-amber" style="padding:14px;">
-                                <div style="font-weight:800; font-size:14px; color:#b45309; margin-bottom:8px;">3. Fasilitas Standar K3</div>
-                                <p style="font-size:12px; line-height:1.55;">Wajib tersedia <strong>APAR</strong>, <strong>kotak P3K</strong>, <strong>jalur evakuasi</strong> yang jelas, serta <strong>tata tertib</strong> keselamatan laboratorium.</p>
+                            <div class="glass-card accent-bar-amber">
+                                <div style="font-weight:800; font-size:15.5px; color:#b45309; margin-bottom:8px;">3. Fasilitas Standar K3</div>
+                                <p style="font-size:13.5px; line-height:1.6;">Wajib tersedia <strong>APAR</strong>, <strong>kotak P3K</strong>, <strong>jalur evakuasi</strong> yang jelas, serta <strong>tata tertib</strong> keselamatan laboratorium.</p>
                             </div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Prinsip Utama Lab:</strong> Memenuhi standar <strong>K3</strong> (Keselamatan &amp; Kesehatan Kerja), efisiensi ruang, keamanan alat, serta kemudahan akses saat praktikum.
                         </div>
                     </div>
 
                     <!-- Tab 29 -->
                     <div id="t29-ipba" class="kompre-tab-panel">
-                        <div class="grid-2 flex-1" style="gap: 12px;">
-                            <div class="glass-card" style="padding:12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:var(--blue-primary); margin-bottom:6px;">Geosfer, Atmosfer &amp; Hidrosfer</div>
-                                <ul class="compact-list" style="font-size:12px; gap:5px;">
+                        <div class="grid-2 flex-1" style="gap: 16px;">
+                            <div class="glass-card accent-bar-left">
+                                <div style="font-weight:800; font-size:15.5px; color:var(--blue-primary); margin-bottom:8px;">Geosfer, Atmosfer &amp; Hidrosfer</div>
+                                <ul class="compact-list" style="gap:8px;">
                                     <li><strong>Struktur Bumi:</strong> Kerak, Mantel, Inti Luar (cair), Inti Dalam (padat); Tektonik Lempeng, gempa, &amp; vulkanisme.</li>
                                     <li><strong>Atmosfer &amp; Hidrosfer:</strong> Troposfer, Stratosfer, Mesosfer, Termosfer, Eksosfer, serta siklus hidrologi.</li>
                                 </ul>
                             </div>
-                            <div class="glass-card" style="padding:12px 16px;">
-                                <div style="font-weight:800; font-size:13.5px; color:#0f766e; margin-bottom:6px;">Tata Surya, Gerak Bumi &amp; Kosmologi</div>
-                                <div class="formula-box" style="margin-bottom:6px;"><strong>Hukum III Kepler:</strong> $$\frac{T_1^2}{R_1^3} = \frac{T_2^2}{R_2^3}$$</div>
-                                <ul class="compact-list" style="font-size:12px;">
+                            <div class="glass-card accent-bar-emerald">
+                                <div style="font-weight:800; font-size:15.5px; color:#0f766e; margin-bottom:8px;">Tata Surya, Gerak Bumi &amp; Kosmologi</div>
+                                <div class="formula-box" style="margin-bottom:8px;"><strong>Hukum III Kepler:</strong> $$\frac{T_1^2}{R_1^3} = \frac{T_2^2}{R_2^3}$$</div>
+                                <ul class="compact-list">
                                     <li><strong>Gerak Bumi-Bulan:</strong> Rotasi (siang-malam), Revolusi (musim), fase Bulan, gerhana, &amp; pasang surut.</li>
                                     <li><strong>Kosmologi:</strong> Siklus hidup bintang, galaksi Bima Sakti, &amp; teori <em>Big Bang</em>.</li>
                                 </ul>
                             </div>
+                        </div>
+                        <div class="conclusion-banner">
+                            <strong>Inti IPBA:</strong> Memahami dinamika internal &amp; eksternal Bumi (geosfer-hidrosfer-atmosfer) serta hukum gerak benda langit dan evolusi alam semesta.
                         </div>
                     </div>
                 </div>
@@ -1321,6 +1369,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
 
     <!-- Custom Presentation Logic -->
-    <script src="js/presentation.js?v=7.0"></script>
+    <script src="js/presentation.js?v=7.1"></script>
 </body>
 </html>
